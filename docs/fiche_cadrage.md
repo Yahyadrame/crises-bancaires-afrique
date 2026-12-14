@@ -1,7 +1,8 @@
 # FICHE DE CADRAGE
+
 ## Sujet 7 : Anticiper les crises bancaires en Afrique
 
-**Groupe n° :G7  
+**Groupe n° :** 7  
 **Code du sujet :** 7
 
 ### 1. Membres et répartition des rôles
