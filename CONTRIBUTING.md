@@ -27,6 +27,7 @@ Chacun travaille dans son carnet. Deux personnes sur le même `.ipynb` donnent d
 - Messages de commit en français, courts, au présent, sans majuscule ni point, avec le numéro d'issue : `ajoute les variables décalées (#6)`.
 - Chacun committe son travail avec son compte : c'est ce qui sert pour la fiche de contribution.
 - Une décision qui touche les autres s'écrit dans `docs/decisions.md`.
+- Le protocole d’évaluation est dans [`docs/protocole.md`](docs/protocole.md) : tout le monde l’applique.
 - Pas de fichier lourd ni de secret (`kaggle.json`, `.env`).
 - Les sorties restent dans le carnet final.
 - Le jeu de test (à partir de 1995) n'est utilisé qu'une fois, à l'évaluation finale.
