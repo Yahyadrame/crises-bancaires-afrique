@@ -1,6 +1,6 @@
 # Fiche de cadrage
 
-Groupe n° : à compléter. Code du sujet : 7.
+Groupe n° : G7. Code du sujet : 7.
 
 Membres et rôles : Yaya Drame (modélisation), Maniang (données, rapport et diapositives), Awa Yombe Mane (évaluation).
 
