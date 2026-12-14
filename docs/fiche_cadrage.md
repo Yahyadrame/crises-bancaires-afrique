@@ -1,7 +1,7 @@
 # FICHE DE CADRAGE
 ## Sujet 7 : Anticiper les crises bancaires en Afrique
 
-**Groupe n° :** 7  
+**Groupe n° :** À compléter  
 **Code du sujet :** 7
 
 ### 1. Membres et répartition des rôles
@@ -24,30 +24,31 @@ Il s'agit d'un problème de classification binaire sur des données déséquilib
 
 Le projet s'appuie sur le jeu de données **Africa Economic, Banking and Systemic Crisis Data**, disponible sur Kaggle.
 
-Les principales caractéristiques sont :
-
-- **1 059 observations** ;
-- **13 pays africains** ;
-- Période étudiée : **1860 à 2014** ;
-- **94 observations de crise bancaire** ;
-- Aucune valeur manquante dans le fichier, mais certaines années sont absentes dans les séries de données.
+- Nombre d'observations : 1 059 lignes.
+- Nombre de pays : 13 pays africains.
+- Période étudiée : 1860 à 2014.
+- Nombre de crises bancaires : 94.
+- Valeurs manquantes : aucune dans le fichier, mais certaines années sont absentes des séries de données.
 
 ### 5. Métriques d'évaluation
 
-La métrique principale retenue est le **Recall (rappel) de la classe « crise »**.
+La métrique principale retenue est le **rappel (Recall) de la classe « crise »**, car une crise bancaire manquée peut avoir des conséquences économiques importantes.
 
-Ce choix s'explique par le fait qu'il est particulièrement important de détecter les crises bancaires, car ne pas en identifier une peut avoir des conséquences économiques importantes.
+Le **F1-score** sera également suivi afin de trouver un équilibre entre la détection des crises et les fausses alertes. L'**AUC-ROC** servira à comparer et à régler les modèles. L'exactitude (Accuracy) ne sera pas privilégiée en raison du déséquilibre des classes.
 
-Le **F1-score** et l'**AUC-ROC** seront également utilisés pour compléter l'évaluation et comparer les performances des modèles.
+### 6. Difficultés ou questions pour l'enseignant
 
-### 6. Difficultés et points à vérifier
+Les principales difficultés identifiées sont :
 
-- Le nombre relativement faible de crises bancaires, qui rend les données déséquilibrées.
+- Le nombre relativement faible de crises bancaires, qui entraîne un déséquilibre des classes.
 - Le risque de fuite de données, notamment avec la variable `systemic_crisis`.
 - La nécessité de respecter l'ordre chronologique des données pour simuler une véritable prédiction.
 - La capacité des modèles à fonctionner sur des pays qui n'ont pas été utilisés pendant l'apprentissage.
 - L'ancienneté des données et les différences économiques entre les périodes étudiées.
+- Les crises bancaires peuvent durer plusieurs années ; la difficulté est notamment de prévoir leur début.
 
-### 7. Objectif attendu
+**Questions à l'enseignant :**
 
-Développer et évaluer des modèles capables d'identifier les situations susceptibles de conduire à une crise bancaire, afin de contribuer à une meilleure anticipation des risques financiers en Afrique.
+- Comment traiter les crises qui s'étendent sur plusieurs années lors de l'évaluation des modèles ?
+- Comment éviter toute fuite de données liée à la variable `systemic_crisis` ?
+- Quelle approche privilégier pour évaluer la capacité de généralisation des modèles à de nouveaux pays ?
