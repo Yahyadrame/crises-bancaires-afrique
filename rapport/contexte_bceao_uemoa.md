@@ -24,15 +24,15 @@ Un modèle fondé sur des indicateurs économiques et financiers pourrait ainsi 
 
 **Question métier :** À partir d'indicateurs économiques et financiers, comment anticiper une crise bancaire afin d'aider les autorités à prendre des mesures préventives ?
 
-**Question d'apprentissage :** Prédire la variable `banking_crisis` (`crisis` / `no_crisis`) d'un pays pour l'année suivante, à partir des indicateurs de l'année en cours et de variables décalées.
+**Question d'apprentissage :** Prédire `banking_crisis` d'un pays pour l'année en cours et pour l'année suivante, à partir des indicateurs disponibles et de variables décalées.
 
 Il s'agit d'un problème de classification binaire déséquilibrée sur des données de panel : une ligne représente un pays pour une année.
 
 ## 1.4 Périmètre et limites
 
-Les données utilisées proviennent du jeu de données *Africa Economic, Banking and Systemic Crisis Data*, disponible sur Kaggle et dérivé des travaux de Reinhart et ses collaborateurs.
+Les données utilisées proviennent du jeu de données *Africa Economic, Banking and Systemic Crisis Data*, disponible sur Kaggle et associé aux travaux de recherche de Reinhart et Rogoff sur les crises financières.
 
-Elles comptent 1 059 observations, couvrent 13 pays africains sur la période 1860 à 2014 et recensent 94 crises bancaires, soit environ 8,9 % des observations.
+Elles comptent 1 059 observations, couvrent 13 pays africains sur la période 1860 à 2014 et recensent 94 observations en crise, soit environ 8,9 % des observations.
 
 Un seul pays de l'UEMOA figure dans ce jeu de données : la Côte d'Ivoire. Le modèle constitue donc un exercice de prévision sur un échantillon africain et non un outil directement utilisable par la BCEAO.
 
@@ -40,6 +40,7 @@ Par ailleurs, certaines crises durent plusieurs années, ce qui oblige à distin
 
 ## Sources
 
-- BCEAO : Mission et composition de la Commission Bancaire — https://www.bceao.int/
-- Commission Bancaire de l'UMOA — https://cb-umoa.org/
-- Dataset : Africa Economic, Banking and Systemic Crisis Data — Kaggle.
+- **Jeu de données :** Africa Economic, Banking and Systemic Crisis Data, Kaggle : https://www.kaggle.com/datasets/chirin/africa-economic-banking-and-systemic-crisis-data
+- **Référence bibliographique :** Reinhart, C. M. et Rogoff, K. S. (2009). *This Time Is Different: Eight Centuries of Financial Folly*. Princeton University Press.
+- **BCEAO :** Mission et composition de la Commission Bancaire : https://www.bceao.int/fr/content/mission-et-composition
+- **Commission Bancaire de l'UMOA :** Missions et objectifs : https://cb-umoa.org/fr/missions-et-objectifs
