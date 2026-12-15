@@ -24,3 +24,12 @@ Valable pour tous les carnets (modélisation et évaluation). Un changement pass
 
 - Modèle, hyperparamètres et seuil se choisissent sur la validation croisée, jamais sur le test.
 - Le test sert une seule fois, à la fin, avec tout déjà figé.
+
+
+## Précisions sur l'évaluation (#13)
+
+- Métrique principale : le rappel de la classe crise. Le F1 et la précision mesurent le coût en fausses alertes, l'AUC compare les modèles indépendamment du seuil.
+- Modèle retenu : la logistique réglée (grille sur C, AUC sur les trois plis). L'Isolation Forest est une analyse à part, évaluée une seule fois sur le test.
+- Seuil : maximiser le F1 sous la contrainte d'un rappel d'au moins 0,80, calculé sur les prédictions des trois plis réunis. Le seuil n'est jamais choisi sur le test.
+- Taux de change : les valeurs égales à 0 (53, Côte d'Ivoire et Nigeria) sont traitées comme manquantes, puis imputées par la médiane de l'apprentissage de chaque pli.
+- Analyse des erreurs : on sépare les débuts de crise (pas de crise l'année précédente) des crises qui continuent, car la règle « dernière crise connue » ne peut pas prévoir un début.
