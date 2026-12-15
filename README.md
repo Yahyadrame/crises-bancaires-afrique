@@ -10,9 +10,18 @@ Projet de fin de module Apprentissage automatique, Master 2 Informatique, Univer
 | Maniang (@maniangdieng) | Données, rapport et diapositives |
 | Awa Yombe Mane (@ashura-mane) | Évaluation |
 
-## Livrables (à venir)
+## Objectif et résultats
 
-- [Carnet](livrables/sujet7_carnet.ipynb)
+Prédire une crise bancaire l'année suivante dans les pays africains, avec un découpage par pays (GroupKFold) et un test gardé pour la fin.
+
+- Modèle retenu : régression logistique réglée, seuil choisi par F1 sous rappel ≥ 0,80 (validation croisée).
+- Sur le test : rappel 0,875 / 0,90, mais beaucoup de fausses alertes (110 sur 136).
+- La règle « dernière crise connue » est plus précise (F1 0,82, 10 fausses alertes) mais ne détecte aucun début de crise.
+- Choix détaillés : [protocole](docs/protocole.md), [décisions](docs/decisions.md).
+
+## Livrables
+
+- [Carnet](livrables/sujet7_carnet.ipynb) et [Pipeline sauvegardé](livrables/pipeline_logistique.joblib)
 - [Rapport](livrables/sujet7_rapport.pdf)
 - [Diapositives](livrables/sujet7_diapositives.pdf)
 
