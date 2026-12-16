@@ -85,19 +85,9 @@ function pastille(s, numero) {
   });
 }
 
-// étiquette de l'orateur, en haut à droite
-function orateur(s, texte) {
-  s.addText(texte, {
-    x: W - MX - 2.6, y: 0.6, w: 2.6, h: 0.42, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.21,
-    fill: { color: COUL.menthe }, color: COUL.vert, fontSize: 12, bold: true, align: "center",
-    valign: "middle", margin: 0, isTextBox: true, objectName: "orateur",
-  });
-}
-
-function entete(s, numero, titre, qui) {
+function entete(s, numero, titre) {
   pastille(s, numero);
   s.addText(titre, { placeholder: "titre" });
-  if (qui) orateur(s, qui);
 }
 
 function carte(s, x, y, w, h, opts = {}) {
@@ -147,7 +137,7 @@ pres.defineSlideMaster({
   objects: [
     ...pied(false),
     { text: { text: "", options: { x: W - MX - 0.8, y: 6.9, w: 0.8, h: 0.38, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.19, fill: { color: HEX.foret } } } },
-    { placeholder: { options: { name: "titre", type: "title", x: MX + 0.98, y: 0.42, w: 8.6, h: 0.78, fontFace: "Georgia", bold: true, fontSize: 32, color: HEX.foret, align: "left", valign: "middle", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "titre", type: "title", x: MX + 0.98, y: 0.42, w: 11.1, h: 0.78, fontFace: "Georgia", bold: true, fontSize: 32, color: HEX.foret, align: "left", valign: "middle", margin: 0 }, text: "" } },
   ],
   slideNumber: { x: W - MX - 0.8, y: 6.9, w: 0.8, h: 0.38, color: HEX.blanc, fontSize: 12, bold: true, align: "center", valign: "middle" },
 });
@@ -158,7 +148,7 @@ pres.defineSlideMaster({
   objects: [
     ...pied(true),
     { text: { text: "", options: { x: W - MX - 0.8, y: 6.9, w: 0.8, h: 0.38, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.19, fill: { color: HEX.anis } } } },
-    { placeholder: { options: { name: "titre", type: "title", x: MX + 0.98, y: 0.42, w: 8.6, h: 0.78, fontFace: "Georgia", bold: true, fontSize: 32, color: HEX.blanc, align: "left", valign: "middle", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "titre", type: "title", x: MX + 0.98, y: 0.42, w: 11.1, h: 0.78, fontFace: "Georgia", bold: true, fontSize: 32, color: HEX.blanc, align: "left", valign: "middle", margin: 0 }, text: "" } },
   ],
   slideNumber: { x: W - MX - 0.8, y: 6.9, w: 0.8, h: 0.38, color: HEX.foret, fontSize: 12, bold: true, align: "center", valign: "middle" },
 });
@@ -195,12 +185,12 @@ async function construire() {
   s.addShape(pres.shapes.OVAL, { x: 10.4, y: -1.2, w: 4.2, h: 4.2, fill: { color: COUL.jade, transparency: 55 }, line: { color: COUL.jade, transparency: 100 }, objectName: A("zoom") });
   s.addShape(pres.shapes.OVAL, { x: 11.9, y: 2.3, w: 1.1, h: 1.1, fill: { color: COUL.anis }, line: { color: COUL.anis }, objectName: A("zoom") });
   // logo et université
-  s.addShape(pres.shapes.OVAL, { x: MX, y: 0.55, w: 1.05, h: 1.05, fill: { color: COUL.blanc }, line: { color: COUL.blanc }, objectName: A("fondu") });
-  s.addImage({ path: LOGO, x: MX + 0.1, y: 0.65, w: 0.85, h: 0.85, objectName: A("fondu") });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX, y: 0.4, w: 1.6, h: 1.6, rectRadius: 0.2, fill: { color: COUL.blanc }, line: { color: COUL.blanc }, shadow: ombre(), objectName: A("zoom") });
+  s.addImage({ path: LOGO, x: MX + 0.1, y: 0.5, w: 1.4, h: 1.4, objectName: A("zoom") });
   s.addText([
     { text: "UNIVERSITÉ ASSANE SECK DE ZIGUINCHOR", options: { bold: true, fontSize: 14, color: COUL.blanc, charSpacing: 2, breakLine: true } },
     { text: "UFR Sciences et Technologies · Département Informatique · Master 2", options: { fontSize: 12, color: HEX.filet } },
-  ], { x: MX + 1.3, y: 0.62, w: 7.2, h: 0.9, margin: 0, valign: "middle", isTextBox: true, objectName: A("fondu") });
+  ], { x: MX + 1.9, y: 0.75, w: 7.2, h: 0.9, margin: 0, valign: "middle", isTextBox: true, objectName: A("fondu") });
   // projet et titre
   s.addText("PROJET D'APPRENTISSAGE AUTOMATIQUE · SUJET 7", {
     x: MX, y: 2.15, w: 8, h: 0.4, fontSize: 14, bold: true, color: COUL.anis, charSpacing: 3, margin: 0, isTextBox: true, objectName: A("monte") });
@@ -234,7 +224,7 @@ async function construire() {
 
   // ------------------------------------------------ 2. question et enjeu
   s = nouvelle("CONTENU", "Introduction");
-  entete(s, "01", "Question et enjeu", "Maniang · 0:45");
+  entete(s, "01", "Question et enjeu");
   carte(s, MX, 1.6, 6.3, 2.35, { fond: COUL.foret, bord: HEX.foret });
   s.addText([
     { text: "LA QUESTION", options: { bold: true, fontSize: 13, color: COUL.anis, charSpacing: 2, breakLine: true } },
@@ -265,7 +255,7 @@ async function construire() {
   // ------------------------------------------------ 3. les données
   pres.addSection({ title: "Données" });
   s = nouvelle("CONTENU", "Données");
-  entete(s, "02", "Les données", "Maniang · 1:00");
+  entete(s, "02", "Les données");
   carte(s, MX, 1.6, 8.3, 4.95, { effet: "fondu" });
   s.addChart(pres.charts.BAR, [{ name: "pays en crise bancaire", labels: D.annees.map(String), values: D.pays_en_crise }], {
     x: MX + 0.2, y: 1.7, w: 7.9, h: 4.75, barDir: "col", barGapWidthPct: 25, chartColors: [HEX.crise],
@@ -291,7 +281,7 @@ async function construire() {
 
   // ------------------------------------------------ 4. trois pièges
   s = nouvelle("CONTENU", "Données");
-  entete(s, "03", "Trois pièges dans les données", "Maniang · 1:00");
+  entete(s, "03", "Trois pièges dans les données");
   const pieges = [
     ["FaFaucetDrip", COUL.crise, "Fuite", "96 %", "des crises systémiques sont bancaires (corrélation 0,86).",
       "systemic_crisis est mesurée pendant la crise : variable exclue."],
@@ -313,7 +303,7 @@ async function construire() {
 
   // ------------------------------------------------ 5. préparation sans fuite
   s = nouvelle("CONTENU", "Données");
-  entete(s, "04", "Préparation sans fuite", "Maniang · 1:00");
+  entete(s, "04", "Préparation sans fuite");
   const etapes = [
     ["FaDatabase", "Données nettoyées", "zéros → manquants, valeurs 2 → 1"],
     ["FaClockRotateLeft", "Variables décalées", "1 et 2 ans, variations, crises des 3 dernières années"],
@@ -347,7 +337,7 @@ async function construire() {
   // ------------------------------------------------ 6. protocole
   pres.addSection({ title: "Modèles" });
   s = nouvelle("CONTENU", "Modèles");
-  entete(s, "05", "Protocole : découper dans le temps", "Yaya · 1:00");
+  entete(s, "05", "Protocole : découper dans le temps");
   // échelle : 1860-1975 compressé à gauche, 1975-2015 détaillé
   const x0 = 2.75, xa = 5.0, xb = 12.6;
   const X = (an) => an <= 1975 ? x0 + (an - 1860) / 115 * (xa - x0) : xa + (an - 1975) / 40 * (xb - xa);
@@ -386,7 +376,7 @@ async function construire() {
 
   // ------------------------------------------------ 7. références et cinq modèles
   s = nouvelle("CONTENU", "Modèles");
-  entete(s, "06", "Références et cinq modèles", "Yaya · 1:30");
+  entete(s, "06", "Références et cinq modèles");
   const modeles = ["Dummy", "Règle « comme l'an dernier »", "Régression logistique", "SVM à noyau RBF", "Arbre de profondeur 3", "Forêt aléatoire", "Boosting"];
   carte(s, MX, 1.6, 8.1, 4.95, { effet: "fondu" });
   s.addChart(pres.charts.BAR, [
@@ -416,7 +406,7 @@ async function construire() {
 
   // ------------------------------------------------ 8. réglage et seuil
   s = nouvelle("CONTENU", "Modèles");
-  entete(s, "07", "Réglage et seuil", "Yaya · 1:15");
+  entete(s, "07", "Réglage et seuil");
   s.addText("APRÈS GridSearchCV SUR LES PLIS TEMPORELS · AUC MÊME / SUIVANTE", { x: MX, y: 1.6, w: 7, h: 0.4, fontSize: 13, bold: true, color: COUL.vert, charSpacing: 1, margin: 0, isTextBox: true, objectName: A("fondu") });
   const regl = [["Logistique", "0,83 · 0,81", true], ["Forêt aléatoire", "0,82 · 0,81", false], ["Boosting", "0,81 · 0,78", false]];
   regl.forEach(([nom, v, retenu], i) => {
@@ -443,7 +433,7 @@ async function construire() {
   // ------------------------------------------------ 9. résultats sur le test
   pres.addSection({ title: "Résultats" });
   s = nouvelle("CONTENU", "Résultats");
-  entete(s, "08", "Résultats sur le test (1995-2014)", "Awa · 1:15");
+  entete(s, "08", "Résultats sur le test (1995-2014)");
   const cat = ["Logistique", "Règle", "Isolation Forest"];
   [["Crise l'année même", [35, 35, 26], [110, 10, 42]], ["Crise l'année suivante", [36, 35, 33], [136, 10, 91]]].forEach(([titre, det, fa_], i) => {
     const x = MX + i * 3.95;
@@ -479,7 +469,7 @@ async function construire() {
 
   // ------------------------------------------------ 10. ce que le modèle a appris
   s = nouvelle("CONTENU", "Résultats");
-  entete(s, "09", "Ce que le modèle a appris", "Awa · 1:15");
+  entete(s, "09", "Ce que le modèle a appris");
   const FR = { Zambia: "Zambie", Egypt: "Égypte", Mauritius: "Maurice", Nigeria: "Nigeria", Zimbabwe: "Zimbabwe", Kenya: "Kenya" };
   const P = D.poids_annee_meme.map((p) => ({ ...p, nom: p.nom.replace(/^pays : (.+)$/, (_, n) => "pays : " + (FR[n] ?? n)) }));
   carte(s, MX, 1.6, 7.6, 4.95, { effet: "fondu" });
@@ -513,7 +503,7 @@ async function construire() {
 
   // ------------------------------------------------ 11. limites et éthique
   s = nouvelle("CONTENU", "Résultats");
-  entete(s, "10", "Limites et éthique", "Awa · 1:00");
+  entete(s, "10", "Limites et éthique");
   carte(s, MX, 1.6, 5.9, 4.95, { fond: COUL.brume });
   s.addText("LIMITES", { x: MX + 0.35, y: 1.85, w: 5, h: 0.4, fontSize: 13, bold: true, color: COUL.vert, charSpacing: 2, margin: 0, isTextBox: true, objectName: A("fondu") });
   const limites = [
@@ -547,7 +537,6 @@ async function construire() {
   s = nouvelle("SOMBRE", "Conclusion");
   s.addText("11", { x: MX, y: 0.42, w: 0.78, h: 0.78, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.16, fill: { color: COUL.anis }, color: COUL.foret, fontFace: "Georgia", bold: true, fontSize: 24, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "pastille" });
   s.addText("Conclusion", { placeholder: "titre" });
-  s.addText("Awa · 0:30", { x: W - MX - 2.6, y: 0.6, w: 2.6, h: 0.42, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.21, fill: { color: COUL.vert }, color: COUL.blanc, fontSize: 12, bold: true, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "orateur" });
   s.addShape(pres.shapes.OVAL, { x: 10.2, y: 4.3, w: 5.5, h: 5.5, fill: { color: COUL.vert, transparency: 50 }, line: { color: COUL.vert, transparency: 100 }, objectName: A("zoom") });
   s.addText([
     { text: "Notre modèle détecte ", options: {} },
@@ -565,13 +554,12 @@ async function construire() {
     s.addText(t, { x: MX + 0.85, y: y - 0.1, w: 7.6, h: 0.8, fontSize: 17, color: COUL.blanc, valign: "middle", margin: 0, isTextBox: true, objectName: A("monte") });
   });
   // l'application : QR code et lien
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 9.65, y: 1.6, w: 3.1, h: 4.6, rectRadius: 0.15, fill: { color: COUL.blanc }, line: { color: COUL.blanc }, shadow: ombre(), objectName: A("zoom") });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 9.65, y: 1.6, w: 3.1, h: 4.0, rectRadius: 0.15, fill: { color: COUL.blanc }, line: { color: COUL.blanc }, shadow: ombre(), objectName: A("zoom") });
   s.addImage({ data: I.FaMobileScreen, x: 9.95, y: 1.85, w: 0.32, h: 0.32, objectName: A("fondu") });
   s.addText("Essayez l'application", { x: 10.35, y: 1.8, w: 2.3, h: 0.42, fontSize: 15, bold: true, color: COUL.foret, valign: "middle", margin: 0, isTextBox: true, objectName: A("fondu") });
   s.addImage({ data: qr, x: 9.95, y: 2.35, w: 2.5, h: 2.5, objectName: A("zoom") });
   s.addText([{ text: "crises-bancaires-afrique.streamlit.app", options: { hyperlink: { url: APP, tooltip: APP } } }], {
     x: 9.8, y: 4.95, w: 2.8, h: 0.4, fontSize: 11, color: COUL.vert, align: "center", margin: 0, isTextBox: true, objectName: A("fondu") });
-  s.addText("Démonstration par Yaya", { x: 9.8, y: 5.4, w: 2.8, h: 0.5, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.25, fill: { color: COUL.menthe }, color: COUL.foret, bold: true, fontSize: 13, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: A("zoom") });
   notes(s, "Awa, 0:30. Rappeler le message, puis les trois recommandations. Puis démonstration de l'application par Yaya (2 minutes, bonus).");
 
   // ------------------------------------------------ 13. secours
