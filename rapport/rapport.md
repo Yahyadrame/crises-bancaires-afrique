@@ -1,12 +1,30 @@
-% Anticiper les crises bancaires en Afrique
-% Sujet 7 · Projet de fin de module Apprentissage automatique
-% Master 2 Informatique · Université Assane Seck de Ziguinchor · 2025-2026
-%
-% Yaya Drame (modélisation) · Maniang (données, rapport et diapositives) · Awa Yombe Mané (évaluation)
-%
-% Dépôt : https://github.com/Yahyadrame/crises-bancaires-afrique
-% Carnet : livrables/sujet7_carnet.ipynb
-% Application (bonus) : https://crises-bancaires-afrique.streamlit.app/
+% titre: Anticiper les crises bancaires en Afrique
+% sous-titre: Un signal d'alerte précoce sur 13 pays africains, de 1860 à 2014
+% projet: Projet de fin de module · Apprentissage automatique · Sujet 7
+% universite: Université Assane Seck de Ziguinchor
+% ufr: UFR TS · Département Informatique
+% formation: Master 2 · Année universitaire 2025-2026
+% membre: Yaya Drame | modélisation
+% membre: Maniang | données, rapport et diapositives
+% membre: Awa Yombe Mané | évaluation
+% application: https://crises-bancaires-afrique.streamlit.app/
+% depot: https://github.com/Yahyadrame/crises-bancaires-afrique
+% carnet: livrables/sujet7_carnet.ipynb
+
+```chiffres
+0,90 | rappel à un an | 36 des 40 crises de 1995-2014 détectées
+136 | fausses alertes à un an | contre 10 pour la règle « comme l'an dernier »
+1 sur 5 | débuts de crise vus | les 35 autres crises continuaient celle de l'année d'avant
+0,84 | AUC à un an | la règle simple atteint 0,92
+```
+
+```encadre
+**En bref.** Une régression logistique détecte 9 crises bancaires sur 10, un an à l'avance, sur 13 pays africains entre 1995 et 2014. Elle ne fait pourtant pas mieux que la règle « même état que l'an dernier » et ne voit presque aucun début de crise. Avec ces indicateurs annuels, le modèle reconnaît une crise en cours ; il ne l'anticipe pas.
+```
+
+```encadre
+**Recommandation.** Utiliser ce modèle comme un signal parmi d'autres, toujours comparé à la règle simple et accompagné d'un jugement humain, puis l'enrichir de données trimestrielles, bancaires et de pays de l'UEMOA.
+```
 
 # 1. Contexte et question
 
@@ -258,6 +276,8 @@ En validation, l'AUC de l'Isolation Forest est proche du hasard (0,50 puis 0,53)
 - **Une crise manquée** pénalise les épargnants et l'économie. C'est pourquoi nous avons privilégié le rappel.
 - **Une fausse alerte** a aussi un coût : surveillance inutile, et risque de panique ou de méfiance des investisseurs si l'alerte devient publique. Notre modèle en produit beaucoup, concentrées sur quelques pays (Kenya, Égypte, Algérie, Afrique du Sud) qui pourraient être jugés fragiles à tort.
 - **Un biais de représentation** : le modèle apprend surtout de pays à crises longues et d'époques anciennes, et très peu de l'UEMOA.
+
+\newpage
 
 # 7. Conclusion et recommandations
 
