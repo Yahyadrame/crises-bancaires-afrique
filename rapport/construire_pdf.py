@@ -111,7 +111,7 @@ def lire_blocs(lignes):
         elif m := re.match(r"(#{1,3}) (.*)", ligne):
             blocs.append((f"h{len(m.group(1))}", m.group(2)))
             i += 1
-        elif m := re.match(r'!\[(.*)\]\((\S+)(?: "([\d.]+)")?\)', ligne):
+        elif m := re.match(r'!\[([^\]]*)\]\(([^\s)]+)(?: "([\d.]+)")?\)', ligne):
             blocs.append(("image", (m.group(1), m.group(2), float(m.group(3) or 1))))
             i += 1
         elif ligne.startswith("|"):
