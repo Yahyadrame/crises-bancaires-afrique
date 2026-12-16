@@ -93,7 +93,7 @@ def poids_logistique():
 TEST = {
     "logistique réglée": {"détectées": (35, 36), "fausses alertes": (110, 136)},
     "règle « comme l'an dernier »": {"détectées": (35, 35), "fausses alertes": (10, 10)},
-    "Isolation Forest": {"détectées": (24, 33), "fausses alertes": (37, 91)},
+    "Isolation Forest": {"détectées": (26, 33), "fausses alertes": (42, 91)},
 }
 
 

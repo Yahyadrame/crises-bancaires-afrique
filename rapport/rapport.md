@@ -157,7 +157,7 @@ Avant 1960, l'apprentissage contient beaucoup d'années mais seulement 3 crises.
 
 Le protocole est écrit dans `docs/protocole.md` et appliqué par les trois carnets.
 
-- **Validation croisée temporelle.** Trois plis : on apprend sur tout ce qui précède 1980, 1985 ou 1990, et on valide sur les cinq années suivantes (1980-84, 1985-89, 1990-94). Jamais de KFold aléatoire, qui mélangerait passé et futur. Les plis de validation contiennent 8, 9 et 28 crises.
+- **Validation croisée temporelle.** Trois plis : on apprend sur tout ce qui précède 1980, 1985 ou 1990, et on valide sur les cinq années suivantes (1980-84, 1985-89, 1990-94). Jamais de KFold aléatoire, qui mélangerait passé et futur. Les plis de validation contiennent 8, 9 et 28 crises pour l'année même, et 8, 9 et 27 pour l'année suivante.
 - **Scores.** Rappel, F1 et AUC de la classe crise, en moyenne et écart-type sur les trois plis.
 - **Test.** Modèle, hyperparamètres et seuil sont figés avant de toucher au test, utilisé une seule fois.
 - **Reproductibilité.** Graine 42 partout.
@@ -196,7 +196,7 @@ Le réglage aide surtout les ensembles. Les trois modèles sont proches : les é
 
 ## 4.5 Choix du seuil
 
-Au seuil de 0,5, la logistique manque trop de crises. Le seuil est choisi sur les prédictions des trois plis de validation réunis, jamais sur le test. La règle : le meilleur F1 parmi les seuils qui donnent un rappel d'au moins 0,80. Cela donne 0,25 pour l'année même (rappel 0,80, F1 0,59) et 0,23 pour l'année suivante (rappel 0,84, F1 0,61). La valeur 0,80 est un choix du groupe : détecter au moins 4 crises sur 5, au prix de fausses alertes.
+Au seuil de 0,5, la logistique manque trop de crises. Le seuil est choisi sur les prédictions des trois plis de validation réunis, jamais sur le test. La règle : le meilleur F1 parmi les seuils qui donnent un rappel d'au moins 0,80. Cela donne 0,25 pour l'année même (rappel 0,80, F1 0,59) et 0,23 pour l'année suivante (rappel 0,84, F1 0,61). La valeur 0,80 est un choix du groupe : détecter au moins 4 crises sur 5, au prix de fausses alertes. Sur ces mêmes prédictions, la règle « comme l'an dernier » a un F1 de 0,78 puis 0,79 : même avec ce seuil, la logistique reste derrière elle en validation.
 
 ## 4.6 Généralisation à un pays non vu
 
@@ -204,7 +204,7 @@ Pour aller plus loin, nous avons retiré chaque pays à tour de rôle de l'appre
 
 ## 4.7 Isolation Forest
 
-L'Isolation Forest repère les années aux indicateurs inhabituels, sans utiliser la cible. Nous l'avons appliquée à neuf indicateurs (niveaux, défauts, crises de change et d'inflation, variations), dans un Pipeline avec imputation et standardisation, sur les mêmes plis. L'idée : une crise bancaire est-elle une année atypique ?
+L'Isolation Forest repère les années aux indicateurs inhabituels, sans utiliser la cible. Nous l'avons appliquée à neuf indicateurs (niveaux, défauts, crises de change et d'inflation, variations), dans un Pipeline avec imputation et standardisation, sur les mêmes plis. L'idée : une crise bancaire est-elle une année atypique ? La réponse est en section 6.4.
 
 # 5. Résultats
 
@@ -218,7 +218,7 @@ Le test couvre 1995-2014 : 258 lignes, 40 crises et 218 années sans crise.
 | Logistique réglée (seuil 0,25) | 35 | 5 | 110 | **0,875** | 0,24 | 0,38 | 0,85 |
 | Règle « comme l'an dernier » | 35 | 5 | 10 | **0,875** | 0,78 | **0,82** | 0,92 |
 | Toujours « pas de crise » | 0 | 40 | 0 | 0,00 | 0,00 | 0,00 | 0,50 |
-| Isolation Forest | 24 | 16 | 37 | 0,60 | 0,39 | 0,48 | 0,79 |
+| Isolation Forest | 26 | 14 | 42 | 0,65 | 0,38 | 0,48 | 0,79 |
 | **Année suivante** | | | | | | | |
 | Logistique réglée (seuil 0,23) | 36 | 4 | 136 | **0,90** | 0,21 | 0,34 | 0,84 |
 | Règle « comme l'an dernier » | 35 | 5 | 10 | 0,875 | 0,78 | **0,82** | 0,92 |
@@ -299,10 +299,10 @@ Nous avons construit une chaîne complète et sans fuite : données nettoyées, 
 
 - **Le carnet final**, `livrables/sujet7_carnet.ipynb`, refait tout le travail dans Colab : il télécharge les données, les prépare, entraîne et règle les modèles, choisit le seuil et évalue sur le test.
 - **Le Pipeline retenu**, `livrables/pipeline_logistique.joblib`, garde les deux régressions logistiques (année même et année suivante) avec leurs variables, leurs seuils (0,25 et 0,23) et la version de scikit-learn. Le carnet vérifie que le fichier rechargé donne exactement les mêmes probabilités.
-- **L'application Streamlit** (bonus), en ligne sur https://crises-bancaires-afrique.streamlit.app/, charge ce Pipeline. On choisit un pays, une année et l'horizon. Elle recalcule les variables comme le carnet, puis affiche la probabilité de crise, le seuil, l'alerte et la crise réellement observée. Elle prévient que les années avant 1995 ont servi à l'apprentissage. À la relecture, elle a tourné sans erreur sur les 2 118 combinaisons de pays, d'année et d'horizon, avec les mêmes probabilités que le carnet.
+- **L'application Streamlit** (bonus), en ligne sur https://crises-bancaires-afrique.streamlit.app/, charge ce Pipeline sans le réentraîner. On choisit un pays, une année et l'horizon. Les indicateurs de l'année se remplissent avec les données et restent modifiables, dans les bornes observées : on peut simuler, par exemple, une inflation plus forte. L'application recalcule les variables comme le carnet, puis affiche la probabilité de crise, le seuil et l'alerte. Sans modification, elle donne aussi la crise réellement observée ; avec, elle précise que c'est une simulation. Elle prévient que les années avant 1995 ont servi à l'apprentissage. Sans modification du formulaire, elle donne les mêmes probabilités que le Pipeline sur les 2 118 combinaisons de pays, d'année et d'horizon.
 - **Le README** du dépôt résume l'objectif, les résultats et les livrables.
 
-![Figure 6 : l'application pour l'Algérie en 2014, une fausse alerte : 46 % sans crise observée](images/application.png "0.4")
+![Figure 6 : l'application pour l'Algérie en 2014, avec ses indicateurs modifiables : alerte à 46 % sans crise observée](images/application.png "0.7")
 
 ## 7.3 Recommandations au commanditaire
 
@@ -325,7 +325,24 @@ Les tâches viennent des issues et des pull requests du dépôt. Chaque membre a
 
 # Annexe B. Déclaration d'usage de l'IA générative
 
-Le sujet autorise l'IA générative comme aide, à condition de la déclarer. Le groupe a utilisé un seul outil d'IA générative : **Claude**, d'Anthropic. Aucun autre outil d'IA n'a été utilisé.
+Le sujet autorise l'IA générative comme aide, à condition de la déclarer : l'outil, les usages et des exemples de requêtes.
+
+**Outil.** Le groupe a utilisé un seul outil d'IA générative : **Claude**, d'Anthropic. Aucun autre outil d'IA n'a été utilisé.
+
+**Usages.**
+
+- Relire les pull requests et vérifier les chiffres du rapport contre les sorties du carnet.
+- Aider à écrire le code de la partie données : nettoyage, variables décalées, Pipeline de préparation.
+- Aider à rédiger et mettre en page le rapport et les diapositives, et écrire le script qui produit les PDF (`rapport/construire_pdf.py`).
+
+**Exemples de requêtes** (corrigées des fautes de frappe) :
+
+- « Fais les revues des pull requests ouvertes et les retours. »
+- « Refais le design du rapport, avec une page de garde et le logo de l'université. »
+- « Fais un rapport qui couvre chaque partie du projet. »
+- « Mets à jour le rapport selon les commentaires de Yaya. »
+
+**Ce qui reste au groupe.** Les choix de méthode (protocole, seuil, modèle retenu) sont ceux du groupe. Chaque chiffre du rapport a été vérifié dans les sorties du carnet, et chaque partie a été relue par un autre membre.
 
 # Annexe C. Sources
 
