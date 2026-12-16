@@ -4,4 +4,4 @@
 |---|---|---|---|
 | Yaya | dépôt et carnet socle | modèles | |
 | Maniang | dictionnaire, exploration, nettoyage, décalages, Pipeline définitif (#3 à #9) | plan du rapport et des diapositives | |
-| Awa | | fiche de cadrage | |
+| Awa | fiche de cadrage, contexte du rapport, protocole, carnet d'évaluation et interprétation (#2, #7, #13 à #17) | relecture croisée, annexes A et B | |
