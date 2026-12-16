@@ -20,7 +20,7 @@ Source : `rapport/rapport.md`. PDF : `livrables/sujet7_rapport.pdf`.
 
 ## Diapositives (12 diapositives, 12 minutes)
 
-Source : `slides/diapositives.md`. PDF : `livrables/sujet7_diapositives.pdf`.
+Contenu et notes : `slides/diapositives.md`. PowerPoint animé : `livrables/sujet7_diapositives.pptx`, construit par `slides/construire_pptx.js` ; PDF exporté depuis PowerPoint : `livrables/sujet7_diapositives.pdf`.
 
 Message principal, sur la première et la dernière diapositive : le modèle détecte 9 crises sur 10, mais ne fait pas mieux que la règle « comme l'an dernier », car il ne voit pas venir les débuts de crise.
 

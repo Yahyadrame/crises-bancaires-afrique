@@ -1,7 +1,8 @@
 """Construit le rapport et les diapositives en PDF à partir des sources Markdown.
 
 Sources : rapport/rapport.md et slides/diapositives.md.
-Sorties : livrables/sujet7_rapport.pdf et livrables/sujet7_diapositives.pdf.
+Sorties : livrables/sujet7_rapport.pdf, et livrables/sujet7_diapositives.pdf avec --diapositives
+(version simple ; la version officielle est le PowerPoint de slides/construire_pptx.js).
 Lancement depuis la racine du dépôt, après rapport/figures.py :
     python rapport/construire_pdf.py
 
@@ -818,5 +819,8 @@ def diapositives():
 
 
 if __name__ == "__main__":
-    for chemin in (rapport(), diapositives()):
+    # les diapositives sont maintenant un PowerPoint animé : node slides/construire_pptx.js
+    # diapositives() reste disponible pour une version PDF simple, sans animation
+    chemins = [rapport()] + ([diapositives()] if "--diapositives" in sys.argv else [])
+    for chemin in chemins:
         print("écrit :", chemin.relative_to(RACINE))
