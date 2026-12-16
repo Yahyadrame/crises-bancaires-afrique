@@ -147,3 +147,20 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 - Application : https://crises-bancaires-afrique.streamlit.app/
 
 > Awa, 0:30. Puis démonstration de l'application par Yaya (2 minutes, bonus).
+
+---
+
+# Secours : chiffres du test (1995-2014)
+
+| Test, 40 crises | Détectées | Fausses alertes | Rappel | Précision | F1 | AUC |
+|---|---|---|---|---|---|---|
+| **Année même** | | | | | | |
+| Logistique (seuil 0,25) | 35 | 110 | 0,875 | 0,24 | 0,38 | 0,85 |
+| Règle « comme l'an dernier » | 35 | 10 | 0,875 | 0,78 | 0,82 | 0,92 |
+| Isolation Forest | 26 | 42 | 0,65 | 0,38 | 0,48 | 0,79 |
+| **Année suivante** | | | | | | |
+| Logistique (seuil 0,23) | 36 | 136 | 0,90 | 0,21 | 0,34 | 0,84 |
+| Règle « comme l'an dernier » | 35 | 10 | 0,875 | 0,78 | 0,82 | 0,92 |
+| Isolation Forest | 33 | 91 | 0,825 | 0,27 | 0,40 | 0,78 |
+
+> À montrer seulement si le jury demande les chiffres exacts.

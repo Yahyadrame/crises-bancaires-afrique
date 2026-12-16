@@ -760,6 +760,8 @@ def diapositives():
     c.setAuthor("Yaya Drame, Maniang, Awa Yombe Mané")
     st = styles(20)
     trop_long = []
+    # une diapositive « Secours » vient après la conclusion et ne compte pas dans les 12
+    principales = sum(not d[0].startswith("# Secours") for d in diapos)
 
     for n, lignes in enumerate(diapos, 1):
         blocs = lire_blocs(lignes)
@@ -805,7 +807,7 @@ def diapositives():
         c.setFont("Texte", 10)
         c.setFillColor(colors.HexColor("#777777"))
         c.drawString(marge, 18, "Sujet 7 · Anticiper les crises bancaires en Afrique")
-        c.drawRightString(L - marge, 18, f"{n} / {len(diapos)}")
+        c.drawRightString(L - marge, 18, "secours" if titre.startswith("Secours") else f"{n} / {principales}")
         if reste:
             trop_long.append(n)
         c.showPage()
