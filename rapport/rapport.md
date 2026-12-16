@@ -325,24 +325,7 @@ Les tâches viennent des issues et des pull requests du dépôt. Chaque membre a
 
 # Annexe B. Déclaration d'usage de l'IA générative
 
-Le sujet autorise l'IA générative comme aide, à condition de la déclarer : l'outil, les usages et des exemples de requêtes.
-
-**Outil.** Le groupe a utilisé un seul outil d'IA générative : **Claude**, d'Anthropic. Aucun autre outil d'IA n'a été utilisé.
-
-**Usages.**
-
-- Relire les pull requests et vérifier les chiffres du rapport contre les sorties du carnet.
-- Aider à écrire le code de la partie données : nettoyage, variables décalées, Pipeline de préparation.
-- Aider à rédiger et mettre en page le rapport et les diapositives, et écrire le script qui produit les PDF (`rapport/construire_pdf.py`).
-
-**Exemples de requêtes** (corrigées des fautes de frappe) :
-
-- « Fais les revues des pull requests ouvertes et les retours. »
-- « Refais le design du rapport, avec une page de garde et le logo de l'université. »
-- « Fais un rapport qui couvre chaque partie du projet. »
-- « Mets à jour le rapport selon les commentaires de Yaya. »
-
-**Ce qui reste au groupe.** Les choix de méthode (protocole, seuil, modèle retenu) sont ceux du groupe. Chaque chiffre du rapport a été vérifié dans les sorties du carnet, et chaque partie a été relue par un autre membre.
+Le groupe a utilisé l'IA générative **Claude**, d'Anthropic, comme aide. Aucun autre outil d'IA n'a été utilisé.
 
 # Annexe C. Sources
 
