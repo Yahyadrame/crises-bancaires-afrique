@@ -511,12 +511,12 @@ def flux_rapport(blocs, st, largeur):
     for e in elements:
         if isinstance(e, Paragraph) and e.style.name in ("h2", "h3"):
             e.keepWithNext = True
-    # keepWithNext ne suffit pas devant une figure, déjà groupée : on groupe les titres avec elle
+    # keepWithNext ne suffit pas devant une figure ou une liste : on groupe les titres avec elles
     groupes, titres = [], []
     for e in elements:
         if isinstance(e, TitreSection) or (isinstance(e, Paragraph) and e.style.name in ("h2", "h3")):
             titres.append(e)
-        elif titres and isinstance(e, KeepTogether):
+        elif titres and isinstance(e, (KeepTogether, ListFlowable)):
             groupes.append(KeepTogether(titres + [e]))
             titres = []
         else:

@@ -9,13 +9,13 @@ Source : `rapport/rapport.md`. PDF : `livrables/sujet7_rapport.pdf`.
 | Section | Contenu | Vient de | Relecture |
 |---|---|---|---|
 | Page de titre | sujet, membres, liens du dépôt et de l'application (exigé pour le bonus) | README | Yaya |
-| 1. Contexte et question | BCEAO, UEMOA, question métier et d'apprentissage, métrique | `contexte_bceao_uemoa.md`, fiche de cadrage | Awa |
+| 1. Contexte et question | BCEAO, UEMOA, question métier et d'apprentissage, métrique, organisation du projet | `contexte_bceao_uemoa.md`, fiche de cadrage | Awa |
 | 2. Données et exploration | source, dictionnaire, déséquilibre, calendrier, indicateurs, persistance, `systemic_crisis` | carnet, partie 1 | Maniang |
 | 3. Préparation | nettoyage, décalages, log signé, Pipeline, découpage, contrôles de fuite, période | carnet, partie 1 | Maniang |
 | 4. Modèles et protocole | protocole, références, cinq modèles, réglage, seuil, Isolation Forest | carnet, parties 2 et 3, `protocole.md` | Yaya |
 | 5. Résultats | test, matrice de confusion, débuts de crise, pays non vu | carnet, partie 3 | Awa |
 | 6. Interprétation, limites, éthique | poids de la logistique, erreurs par pays, Côte d'Ivoire, Isolation Forest, limites, éthique | carnet, partie 3 | Awa |
-| 7. Conclusion et recommandations | message principal, quatre recommandations | carnet, partie 3 | tous |
+| 7. Conclusion et recommandations | message principal, livrables et application, quatre recommandations | carnet, partie 3 | tous |
 | Annexes | fiche de contribution, déclaration d'usage de l'IA, sources, reproduire | `decisions.md`, historique GitHub | tous |
 
 ## Diapositives (12 diapositives, 12 minutes)

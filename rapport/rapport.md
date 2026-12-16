@@ -50,6 +50,16 @@ Dans l'UEMOA, la BCEAO conduit la politique monétaire et participe à la survei
 
 Le jeu couvre 13 pays africains. Un seul est membre de l'UEMOA : la Côte d'Ivoire. Le modèle est donc un exercice de prévision sur un échantillon africain, pas un outil prêt pour la BCEAO.
 
+## 1.5 Organisation du projet
+
+Le travail est réparti en trois rôles : données (Maniang), modélisation (Yaya Drame) et évaluation (Awa Yombe Mané). Tout se passe dans un dépôt GitHub commun.
+
+- **Cadrage.** La fiche de cadrage (`docs/fiche_cadrage.md`) fixe la question, les données, la métrique et les difficultés prévues : déséquilibre, fuite par `systemic_crisis`, ordre du temps, pays non vus.
+- **Une tâche, une issue.** Le projet est découpé en 27 issues, avec un responsable par tâche. Chaque tâche a sa branche et sa pull request.
+- **Relecture croisée.** Avant chaque fusion, un autre membre relit la pull request. Pour un carnet, il le rouvre dans Colab, le réexécute en entier et vérifie les chiffres. Personne ne pousse directement sur la branche principale.
+- **Décisions écrites.** Les choix qui touchent les autres sont notés dans `docs/decisions.md`. Le protocole d'évaluation, dans `docs/protocole.md`, est fixé avant les modèles.
+- **Un carnet par partie, puis un carnet final.** Données, modélisation et évaluation ont chacune leur carnet. Ils sont réunis dans `livrables/sujet7_carnet.ipynb`, qui s'exécute de bout en bout.
+
 # 2. Données et exploration
 
 ## 2.1 Source et variables
@@ -281,9 +291,20 @@ En validation, l'AUC de l'Isolation Forest est proche du hasard (0,50 puis 0,53)
 
 # 7. Conclusion et recommandations
 
+## 7.1 Ce que nous retenons
+
 Nous avons construit une chaîne complète et sans fuite : données nettoyées, variables décalées, Pipeline, validation croisée dans le temps, seuil choisi sur la validation, test utilisé une fois. Le modèle retenu, une régression logistique, détecte 9 crises sur 10 sur 1995-2014. **Mais il ne fait pas mieux que la règle « comme l'an dernier »**, et il ne voit pas venir les débuts de crise : 1 sur 5 au mieux. Ce résultat négatif est notre principal enseignement : avec ces indicateurs annuels, le modèle reconnaît une crise en cours, il ne l'anticipe pas.
 
-Recommandations au commanditaire :
+## 7.2 Livrables et application
+
+- **Le carnet final**, `livrables/sujet7_carnet.ipynb`, refait tout le travail dans Colab : il télécharge les données, les prépare, entraîne et règle les modèles, choisit le seuil et évalue sur le test.
+- **Le Pipeline retenu**, `livrables/pipeline_logistique.joblib`, garde les deux régressions logistiques (année même et année suivante) avec leurs variables, leurs seuils (0,25 et 0,23) et la version de scikit-learn. Le carnet vérifie que le fichier rechargé donne exactement les mêmes probabilités.
+- **L'application Streamlit** (bonus), en ligne sur https://crises-bancaires-afrique.streamlit.app/, charge ce Pipeline. On choisit un pays, une année et l'horizon. Elle recalcule les variables comme le carnet, puis affiche la probabilité de crise, le seuil, l'alerte et la crise réellement observée. Elle prévient que les années avant 1995 ont servi à l'apprentissage. À la relecture, elle a tourné sans erreur sur les 2 118 combinaisons de pays, d'année et d'horizon, avec les mêmes probabilités que le carnet.
+- **Le README** du dépôt résume l'objectif, les résultats et les livrables.
+
+![Figure 6 : l'application pour l'Algérie en 2014, une fausse alerte : 46 % sans crise observée](images/application.png "0.4")
+
+## 7.3 Recommandations au commanditaire
 
 1. Ne pas utiliser ce modèle seul pour décider. Il reste un signal parmi d'autres, avec un jugement humain.
 2. Toujours le comparer à la règle « même état que l'an dernier », qu'il ne bat pas sur notre test.
@@ -304,21 +325,7 @@ Les tâches viennent des issues et des pull requests du dépôt. Chaque membre a
 
 # Annexe B. Déclaration d'usage de l'IA générative
 
-Le sujet autorise l'IA générative comme aide, à condition de la déclarer. Chaque membre doit pouvoir expliquer chaque ligne du carnet.
-
-**Maniang.** Outil : Claude (Anthropic), utilisé dans Claude Code, en ligne de commande. Usages :
-
-- écrire le code et les textes de la partie données du carnet (#3 à #9) à partir des issues, puis corriger après la relecture de Yaya ;
-- réexécuter les carnets des autres membres pour les relire, et rédiger des commentaires de relecture ;
-- rédiger ce rapport, les diapositives et les scripts qui produisent les figures et les PDF, à partir du carnet final et des documents du dépôt.
-
-Exemples de requêtes : « clone le dépôt et réalise toutes les issues qui sont en mon nom » ; « fais une review à Yahya » ; « fais mes issues restantes ».
-
-Contrôles : les chiffres du rapport sont recopiés des sorties du carnet final exécuté. Relecture personnelle et points vérifiés : ……………………………………
-
-**Yaya Drame.** Outil, usages et exemples de requêtes : ……………………………………
-
-**Awa Yombe Mané.** Outil, usages et exemples de requêtes : ……………………………………
+Le sujet autorise l'IA générative comme aide, à condition de la déclarer. Le groupe a utilisé un seul outil d'IA générative : **Claude**, d'Anthropic. Aucun autre outil d'IA n'a été utilisé.
 
 # Annexe C. Sources
 
