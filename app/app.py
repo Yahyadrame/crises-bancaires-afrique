@@ -27,6 +27,7 @@ def charger_pipeline():
 def charger_donnees():
     df = pd.read_csv(RACINE / "data" / "raw" / "african_crises.csv")
     df["banking_crisis"] = (df["banking_crisis"] == "crisis").astype(int)
+    df["currency_crises"] = df["currency_crises"].clip(upper=1)  # comme le carnet : 2 -> 1
     df["exch_usd"] = df["exch_usd"].replace(0, np.nan)  # 0 = manquant (voir docs/protocole.md)
 
     def decaler(col, k):
@@ -42,6 +43,7 @@ def charger_donnees():
     for col in ["exch_usd", "inflation_annual_cpi"]:
         df["var_" + col] = log_signe(df[col]) - log_signe(df[col + "_lag1"])
         df["var_" + col + "_lag1"] = log_signe(df[col + "_lag1"]) - log_signe(df[col + "_lag2"])
+    df["crise_suivante"] = decaler("banking_crisis", -1)
     df["crises_3ans"] = df["banking_crisis_lag1"] + df["banking_crisis_lag2"] + decaler("banking_crisis", 3)
     return df
 
@@ -51,11 +53,13 @@ df = charger_donnees()
 
 st.title("Anticiper les crises bancaires en Afrique")
 st.caption("Régression logistique réglée, seuil choisi par F1 sous rappel ≥ 0,80. "
-           "Outil pédagogique : beaucoup de fausses alertes.")
+           "Outil pédagogique : beaucoup de fausses alertes. Les années avant 1995 ont servi à "
+           "l'apprentissage : leurs probabilités sont trop optimistes, seules les années "
+           "à partir de 1995 sont de vraies prévisions.")
 
 pays = st.selectbox("Pays", sorted(df["country"].unique()))
 annees = df.loc[df["country"] == pays, "year"]
-annee = st.slider("Année d'observation", int(annees.min()), int(annees.max()), int(annees.max()))
+annee = st.select_slider("Année d'observation", options=sorted(annees), value=int(annees.max()))
 horizon = st.radio("Prédire la crise", [0, 1], format_func=lambda h: "de cette année" if h == 0 else "de l'année suivante")
 
 ligne = df[(df["country"] == pays) & (df["year"] == annee)]
@@ -68,4 +72,6 @@ if proba >= seuil:
     st.error("Alerte : crise probable")
 else:
     st.success("Pas d'alerte")
-st.write("Crise réellement observée cette année-là :", "oui" if int(ligne["banking_crisis"].iloc[0]) else "non")
+obs = ligne["banking_crisis" if horizon == 0 else "crise_suivante"].iloc[0]
+st.write("Crise réellement observée" + ("" if horizon == 0 else " l'année suivante") + " :",
+         "inconnue" if pd.isna(obs) else "oui" if obs else "non")
