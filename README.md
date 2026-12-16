@@ -12,18 +12,17 @@ Projet de fin de module Apprentissage automatique, Master 2 Informatique, Univer
 
 ## Objectif et résultats
 
-Prédire une crise bancaire l'année suivante dans les pays africains, avec un découpage par pays (GroupKFold) et un test gardé pour la fin.
+Prédire, à partir des indicateurs d'un pays, s'il y a une crise bancaire l'année même puis l'année suivante (13 pays africains, 1860-2014). Découpage dans le temps : apprentissage sur les années prédites avant 1995, validation croisée sur 1980-84, 1985-89 et 1990-94, test à partir de 1995 utilisé une seule fois. Un test complémentaire retire un pays à la fois (GroupKFold).
 
-- Modèle retenu : régression logistique réglée, seuil choisi par F1 sous rappel ≥ 0,80 (validation croisée).
-- Sur le test : rappel 0,875 / 0,90, mais beaucoup de fausses alertes (110 sur 136).
-- La règle « dernière crise connue » est plus précise (F1 0,82, 10 fausses alertes) mais ne détecte aucun début de crise.
+- Modèle retenu : régression logistique réglée, seuil choisi sur la validation (meilleur F1 avec un rappel d'au moins 0,80).
+- Sur le test (258 lignes, 40 crises) : rappel 0,875 (année même) et 0,90 (année suivante), mais 110 et 136 fausses alertes sur 218 années sans crise.
+- La règle « comme l'année dernière » fait mieux (F1 0,82, 10 fausses alertes). Aucune des deux ne prévoit vraiment les débuts de crise : 5 dans le test, la logistique en trouve 0 puis 1.
 - Choix détaillés : [protocole](docs/protocole.md), [décisions](docs/decisions.md).
 
 ## Livrables
 
 - [Carnet](livrables/sujet7_carnet.ipynb) et [Pipeline sauvegardé](livrables/pipeline_logistique.joblib)
-- [Rapport](livrables/sujet7_rapport.pdf)
-- [Diapositives](livrables/sujet7_diapositives.pdf)
+- Rapport et diapositives : à venir
 - [Application Streamlit](https://yahyadrame-crises-bancaires-afrique-appapp-bonus27-strea-0v1nv4.streamlit.app/) (bonus : probabilité de crise par pays et année)
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Yahyadrame/crises-bancaires-afrique/blob/main/livrables/sujet7_carnet.ipynb)
@@ -31,6 +30,10 @@ Prédire une crise bancaire l'année suivante dans les pays africains, avec un d
 ## Exécuter le carnet
 
 Ouvrir dans Colab puis « Exécution > Redémarrer la session et tout exécuter ». Les données se téléchargent toutes seules.
+
+## Recharger le Pipeline
+
+Le fichier a été enregistré avec scikit-learn 1.10. Avant `joblib.load`, définir `log_signe(x) = np.sign(x) * np.log1p(np.abs(x))` dans `__main__` (voir `app/app.py`).
 
 ## Plan du dépôt
 
