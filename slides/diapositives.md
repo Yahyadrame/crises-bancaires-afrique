@@ -1,0 +1,149 @@
+# Anticiper les crises bancaires en Afrique
+
+Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2026
+
+**Notre modèle détecte 9 crises sur 10, mais ne fait pas mieux que la règle « comme l'an dernier » : il ne voit pas venir les débuts de crise.**
+
+> Maniang, 0:30. Annoncer le message tout de suite, puis le plan : données, modèles, résultats.
+
+---
+
+# Question et enjeu
+
+- Une crise bancaire coûte cher : dépôts perdus, crédit coupé, État qui renfloue.
+- Une banque centrale comme la BCEAO veut une **alerte précoce**.
+- Question : prédire `banking_crisis` d'un pays, **l'année même puis l'année suivante**.
+- Classification binaire **déséquilibrée** sur un panel pays × années.
+- Une crise manquée coûte plus qu'une fausse alerte : métrique principale **rappel**, puis F1 et AUC. Jamais l'exactitude.
+
+> Maniang, 0:45. Toujours « pas de crise » donne 91 % d'exactitude et un rappel nul.
+
+---
+
+# Les données
+
+![](../rapport/figures/calendrier.png)
+
+- Kaggle, d'après Reinhart et Rogoff.
+- 13 pays, 1860-2014, 1 059 lignes.
+- **94 crises (8,9 %)**.
+- Une seule économie de l'UEMOA : la Côte d'Ivoire.
+- Des séries de longueurs différentes, avec des trous.
+
+> Maniang, 1:00. Montrer que les crises durent plusieurs années et se groupent dans les années 1980-1990.
+
+---
+
+# Trois pièges dans les données
+
+- **Fuite : `systemic_crisis`.** Avant 1995, 96 % des crises systémiques sont bancaires (corrélation 0,86). Mesurée pendant la crise : exclue.
+- **Persistance.** Après une crise, 77 % de chances de crise l'année suivante ; après une année calme, 2 %. La règle « comme l'an dernier » sera dure à battre.
+- **Défauts cachés.** 53 taux de change nuls (Côte d'Ivoire, Nigeria) traités comme manquants ; 4 valeurs 2 dans une variable binaire ramenées à 1 ; hyperinflations gardées.
+
+> Maniang, 1:00. La persistance annonce le résultat final.
+
+---
+
+# Préparation sans fuite
+
+- Variables **décalées** de 1 et 2 ans, variations, crises des 3 dernières années.
+- Décalage par jointure sur l'année `year - k` : Nigeria 1991 manque.
+- **Log signé** sur l'inflation et le change, très asymétriques.
+- **Pipeline** : imputation, standardisation, indicatrices pays, dans un `ColumnTransformer`.
+- Toute la période gardée : AUC 0,83 contre 0,73 en partant de 1960.
+
+> Maniang, 1:00. Tout ce qui apprend des données est dans le Pipeline, ajusté sur chaque pli.
+
+---
+
+# Protocole : découper dans le temps
+
+| Période | Rôle |
+|---|---|
+| avant 1980 → 1980-84 | pli de validation 1 (8 crises) |
+| avant 1985 → 1985-89 | pli de validation 2 (9 crises) |
+| avant 1990 → 1990-94 | pli de validation 3 (28 crises) |
+| 1995-2014 | **test, utilisé une seule fois** (40 crises) |
+
+- Découpage selon l'année **prédite**. Jamais de KFold aléatoire.
+- Modèle, hyperparamètres et seuil figés avant le test. Graine 42.
+
+> Yaya, 1:00. Un KFold aléatoire ferait prédire 1985 avec des données de 1990.
+
+---
+
+# Références et cinq modèles
+
+| AUC en validation | Année même | Année suivante |
+|---|---|---|
+| Dummy | 0,50 | 0,50 |
+| Règle « comme l'an dernier » (F1 0,74) | 0,82 | 0,83 |
+| **Régression logistique** | **0,83** | **0,81** |
+| SVM à noyau RBF | 0,71 | 0,62 |
+| Arbre de profondeur 3 | 0,62 | 0,60 |
+| Forêt aléatoire | 0,81 | 0,77 |
+| Boosting | 0,73 | 0,72 |
+
+> Yaya, 1:30. Trois familles : linéaire, SVM, arbres et ensembles. Aucun modèle n'atteint le F1 de la règle au seuil de 0,5.
+
+---
+
+# Réglage et seuil
+
+- `GridSearchCV` sur les plis temporels, meilleure AUC.
+- Après réglage : logistique 0,83 et 0,81 ; forêt 0,82 et 0,81 ; boosting 0,81 et 0,78.
+- Écarts plus petits que l'écart-type entre plis : on garde la **logistique**, interprétable.
+- **Seuil choisi sur la validation** : meilleur F1 avec un rappel d'au moins 0,80.
+- Seuil 0,25 pour l'année même, 0,23 pour l'année suivante.
+
+> Yaya, 1:15. Le seuil n'est jamais choisi sur le test.
+
+---
+
+# Résultats sur le test (1995-2014)
+
+![](../rapport/figures/resultats_test.png)
+
+- Rappel **0,875 et 0,90** : objectif tenu.
+- Mais **110 et 136 fausses alertes** sur 218 années calmes.
+- La règle détecte autant de crises avec 10 fausses alertes (F1 0,82).
+- Débuts de crise : **0 puis 1 sur 5**.
+
+> Awa, 1:15. 35 des 40 crises continuent une crise en cours : la règle les voit aussi.
+
+---
+
+# Ce que le modèle a appris
+
+![](../rapport/figures/poids_logistique.png)
+
+- Le plus gros poids : **la crise en cours**. Le modèle a appris la persistance.
+- Les signes de stress poussent vers la crise : défaut extérieur, change, crises passées.
+- Côte d'Ivoire : 5 fausses alertes autour de la **dévaluation de 1994**.
+
+> Awa, 1:15. Les niveaux par pays (Égypte, Kenya) expliquent une partie des fausses alertes.
+
+---
+
+# Limites et éthique
+
+- 94 crises en tout, **5 débuts de crise** dans le test.
+- Données anciennes, change imputé (Côte d'Ivoire après 1999), un seul pays de l'UEMOA.
+- Isolation Forest : AUC 0,50 en validation. Une crise n'est pas une année atypique.
+- **Crise manquée** : épargnants et économie lésés.
+- **Fausse alerte** : panique possible, pays jugés fragiles à tort (Kenya, Égypte, Algérie).
+
+> Awa, 1:00. Corrélation, pas causalité.
+
+---
+
+# Conclusion
+
+**Notre modèle détecte 9 crises sur 10, mais ne fait pas mieux que la règle « comme l'an dernier » : il ne voit pas venir les débuts de crise.**
+
+- Ne pas l'utiliser seul : un signal parmi d'autres, avec un jugement humain.
+- Toujours le comparer à la règle simple.
+- Collecter des données plus fréquentes et bancaires, sur plus de pays de l'UEMOA.
+- Application : https://crises-bancaires-afrique.streamlit.app/
+
+> Awa, 0:30. Puis démonstration de l'application par Yaya (2 minutes, bonus).

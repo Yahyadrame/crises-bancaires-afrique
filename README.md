@@ -22,7 +22,7 @@ Prédire, à partir des indicateurs d'un pays, s'il y a une crise bancaire l'ann
 ## Livrables
 
 - [Carnet](livrables/sujet7_carnet.ipynb) et [Pipeline sauvegardé](livrables/pipeline_logistique.joblib)
-- Rapport et diapositives : à venir
+- [Rapport](livrables/sujet7_rapport.pdf) et [diapositives](livrables/sujet7_diapositives.pdf) (sources dans `rapport/` et `slides/`)
 - [Application Streamlit](https://yahyadrame-crises-bancaires-afrique-appapp-bonus27-strea-0v1nv4.streamlit.app/) (bonus : probabilité de crise par pays et année)
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Yahyadrame/crises-bancaires-afrique/blob/main/livrables/sujet7_carnet.ipynb)
