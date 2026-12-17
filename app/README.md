@@ -12,3 +12,5 @@ streamlit run app.py
 ```
 
 Le dossier se suffit : `pipeline_logistique.joblib` et `african_crises.csv` sont des copies de ceux du carnet.
+
+Le thème est dans `.streamlit/config.toml` (une copie dans ce dossier pour le lancement local, une autre à la racine du dépôt pour Streamlit Cloud).
