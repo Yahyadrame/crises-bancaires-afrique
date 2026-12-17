@@ -5,7 +5,7 @@
 % ufr: UFR TS · Département Informatique
 % formation: Master 2 · Année universitaire 2025-2026
 % membre: Yaya Drame | modélisation
-% membre: Maniang | données, rapport et diapositives
+% membre: Maniang Dieng | données, rapport et diapositives
 % membre: Awa Yombe Mané | évaluation
 % application: https://crises-bancaires-afrique.streamlit.app/
 % depot: https://github.com/Yahyadrame/crises-bancaires-afrique
@@ -52,7 +52,7 @@ Le jeu couvre 13 pays africains. Un seul est membre de l'UEMOA : la Côte d'Ivoi
 
 ## 1.5 Organisation du projet
 
-Le travail est réparti en trois rôles : données (Maniang), modélisation (Yaya Drame) et évaluation (Awa Yombe Mané). Tout se passe dans un dépôt GitHub commun.
+Le travail est réparti en trois rôles : données (Maniang Dieng), modélisation (Yaya Drame) et évaluation (Awa Yombe Mané). Tout se passe dans un dépôt GitHub commun.
 
 - **Cadrage.** La fiche de cadrage (`docs/fiche_cadrage.md`) fixe la question, les données, la métrique et les difficultés prévues : déséquilibre, fuite par `systemic_crisis`, ordre du temps, pays non vus.
 - **Une tâche, une issue.** Le projet est découpé en 27 issues, avec un responsable par tâche. Chaque tâche a sa branche et sa pull request.
@@ -97,6 +97,10 @@ Les séries ne commencent pas à la même date : l'Égypte démarre en 1860, la 
 ![Figure 3 : inflation et indicateurs binaires selon qu'il y a crise ou non](figures/indicateurs.png "0.95")
 
 Les années de crise ont une inflation plus élevée. Elles ont aussi plus souvent une crise de change (20 % contre 11 %), une crise d'inflation (24 % contre 12 %) ou un défaut sur la dette extérieure (43 % contre 9 %). Aucun indicateur ne sépare seul les deux classes. L'inflation et le taux de change sont très asymétriques : l'inflation monte à 22 millions de % au Zimbabwe en 2008, alors que sa médiane reste autour de 6 %.
+
+![Figure 4 : inflation et taux de change avant 1995, bruts puis après le log signé](figures/asymetrie.png "0.62")
+
+Bruts, l'inflation et le change sont écrasés près de zéro par quelques valeurs extrêmes (à gauche). Après le log signé, les valeurs s'étalent et gardent leur signe : les déflations restent négatives (à droite). C'est pourquoi la préparation applique ce log aux deux variables (section 3).
 
 Le signal le plus fort est la crise de l'année précédente. Avant 1995, une année de crise est suivie d'une autre dans 37 cas sur 48 (77 %). Une crise nouvelle, après une année calme, n'arrive que 15 fois sur 734 (2 %). La règle « comme l'an dernier » sera donc une référence difficile à battre. Mais elle ne prévoit jamais un début de crise, qui est justement le cas utile.
 
@@ -225,7 +229,7 @@ Le test couvre 1995-2014 : 258 lignes, 40 crises et 218 années sans crise.
 | Toujours « pas de crise » | 0 | 40 | 0 | 0,00 | 0,00 | 0,00 | 0,50 |
 | Isolation Forest | 33 | 7 | 91 | 0,825 | 0,27 | 0,40 | 0,78 |
 
-![Figure 4 : crises détectées et fausses alertes sur le test](figures/resultats_test.png "0.95")
+![Figure 5 : crises détectées et fausses alertes sur le test](figures/resultats_test.png "0.95")
 
 Matrices de confusion de la logistique réglée :
 
@@ -249,7 +253,7 @@ Sur les 40 crises du test, 35 continuent une crise de l'année précédente. La 
 
 ## 6.1 Ce que le modèle a appris
 
-![Figure 5 : les 12 plus gros poids de la logistique retenue](figures/poids_logistique.png "0.95")
+![Figure 6 : les 12 plus gros poids de la logistique retenue](figures/poids_logistique.png "0.95")
 
 Les poids viennent du Pipeline sauvegardé. Les variables continues sont standardisées, pas les binaires ni les pays : les tailles se comparent donc avec prudence.
 
@@ -262,7 +266,7 @@ Quelques signes surprennent : pour l'année même, les crises de change et d'inf
 
 ## 6.2 Les erreurs
 
-Les fausses alertes se concentrent dans des pays sans crise ou presque sur 1995-2014 : Kenya (19 ans sur 20 pour l'année même), Égypte (18), Algérie (15) et Afrique du Sud (10, puis 19). Ce sont en partie les pays au poids positif de la figure 5 : le niveau appris avant 1995 continue d'alerter alors que la situation a changé. Les crises manquées sont rares (5 puis 4), au Nigeria, à Maurice, au Zimbabwe et en Zambie.
+Les fausses alertes se concentrent dans des pays sans crise ou presque sur 1995-2014 : Kenya (19 ans sur 20 pour l'année même), Égypte (18), Algérie (15) et Afrique du Sud (10, puis 19). Ce sont en partie les pays au poids positif de la figure 6 : le niveau appris avant 1995 continue d'alerter alors que la situation a changé. Les crises manquées sont rares (5 puis 4), au Nigeria, à Maurice, au Zimbabwe et en Zambie.
 
 ## 6.3 La Côte d'Ivoire, seul pays de l'UEMOA
 
@@ -270,7 +274,7 @@ La Côte d'Ivoire n'a aucune crise bancaire dans le test. Le modèle l'alerte po
 
 ## 6.4 L'Isolation Forest
 
-En validation, l'AUC de l'Isolation Forest est proche du hasard (0,50 puis 0,53) et son F1 dépasse à peine celui de la réponse « toujours crise ». Sur la validation, une crise bancaire n'est donc pas une année atypique dans ces indicateurs. Sur le test, l'AUC monte à 0,79 puis 0,78. Une partie de l'écart vient du Zimbabwe, qui porte 15 des 40 crises du test avec des hyperinflations très atypiques : sans lui, l'AUC de l'année même passe de 0,79 à 0,73 (calcul fait à la relecture du carnet, hors carnet). Le reste de l'écart n'est pas expliqué. La part de crises diffère aussi entre validation (24 %) et test (15 %). La méthode est utile pour repérer des années extrêmes, pas comme système d'alerte.
+En validation, l'AUC de l'Isolation Forest est proche du hasard (0,50 puis 0,53) et son F1 dépasse à peine celui de la réponse « toujours crise ». Sur la validation, une crise bancaire n'est donc pas une année atypique dans ces indicateurs. Sur le test, l'AUC monte à 0,79 puis 0,78. Cet écart peut venir du Zimbabwe, qui porte 15 des 40 crises du test avec des hyperinflations très atypiques, et de la part de crises, différente entre validation (24 %) et test (15 %). La méthode est utile pour repérer des années extrêmes, pas comme système d'alerte.
 
 ## 6.5 Limites
 
@@ -287,8 +291,6 @@ En validation, l'AUC de l'Isolation Forest est proche du hasard (0,50 puis 0,53)
 - **Une fausse alerte** a aussi un coût : surveillance inutile, et risque de panique ou de méfiance des investisseurs si l'alerte devient publique. Notre modèle en produit beaucoup, concentrées sur quelques pays (Kenya, Égypte, Algérie, Afrique du Sud) qui pourraient être jugés fragiles à tort.
 - **Un biais de représentation** : le modèle apprend surtout de pays à crises longues et d'époques anciennes, et très peu de l'UEMOA.
 
-\newpage
-
 # 7. Conclusion et recommandations
 
 ## 7.1 Ce que nous retenons
@@ -302,7 +304,7 @@ Nous avons construit une chaîne complète et sans fuite : données nettoyées, 
 - **L'application Streamlit** (bonus), en ligne sur https://crises-bancaires-afrique.streamlit.app/, charge ce Pipeline sans le réentraîner. On choisit un pays, une année et l'horizon. Les indicateurs de l'année se remplissent avec les données et restent modifiables, dans les bornes observées : on peut simuler, par exemple, une inflation plus forte. L'application recalcule les variables comme le carnet, puis affiche la probabilité de crise, le seuil et l'alerte. Sans modification, elle donne aussi la crise réellement observée ; avec, elle précise que c'est une simulation. Elle prévient que les années avant 1995 ont servi à l'apprentissage. Sans modification du formulaire, elle donne les mêmes probabilités que le Pipeline sur les 2 118 combinaisons de pays, d'année et d'horizon.
 - **Le README** du dépôt résume l'objectif, les résultats et les livrables.
 
-![Figure 6 : l'application pour l'Algérie en 2014, avec ses indicateurs modifiables : alerte à 46 % sans crise observée](images/application.png "0.7")
+![Figure 7 : l'application pour l'Algérie en 2014 : à gauche le choix et un indicateur modifiable, à droite le résultat, une alerte à 46 % sans crise observée](images/application.png "0.9")
 
 ## 7.3 Recommandations au commanditaire
 
@@ -320,12 +322,30 @@ Les tâches viennent des issues et des pull requests du dépôt. Chaque membre a
 | Membre | Rôle | Tâches réalisées | Part (%) | Signature |
 |---|---|---|---|---|
 | Yaya Drame | Modélisation | dépôt et carnet socle (#1) ; modèles de référence (#10) ; cinq modèles (#11) ; réglage (#12) ; pays non vu (#18) ; carnet final et Pipeline sauvegardé (#20) ; README (#25) ; application Streamlit (#27) | | |
-| Maniang | Données, rapport et diapositives | téléchargement et dictionnaire (#3) ; exploration (#4) ; lien `systemic_crisis` (#5) ; nettoyage et période (#6) ; variables décalées (#8) ; Pipeline de préparation (#9) ; plan, rapport et diapositives (#19, #21, #23) | | |
+| Maniang Dieng | Données, rapport et diapositives | téléchargement et dictionnaire (#3) ; exploration (#4) ; lien `systemic_crisis` (#5) ; nettoyage et période (#6) ; variables décalées (#8) ; Pipeline de préparation (#9) ; plan, rapport et diapositives (#19, #21, #23) | | |
 | Awa Yombe Mané | Évaluation | fiche de cadrage (#2) ; contexte BCEAO et UEMOA (#7) ; protocole d'évaluation (#13) ; Isolation Forest (#14) ; seuil (#15) ; évaluation finale (#16) ; interprétation, limites et éthique (#17) | | |
 
 # Annexe B. Déclaration d'usage de l'IA générative
 
-Le groupe a utilisé l'IA générative **Claude**, d'Anthropic, comme aide. Aucun autre outil d'IA n'a été utilisé.
+Le sujet autorise l'IA générative comme aide, à condition de la déclarer : l'outil, les usages et des exemples de requêtes.
+
+**Outil.** Le groupe a utilisé un seul outil d'IA générative : **Claude**, d'Anthropic. Aucun autre outil d'IA n'a été utilisé.
+
+**Usages.**
+
+- Relire les pull requests et vérifier les chiffres du rapport contre les sorties du carnet.
+- Aider à écrire le code de la partie données : nettoyage, variables décalées, Pipeline de préparation.
+- Aider à rédiger et mettre en page le rapport et les diapositives, et écrire les scripts qui les produisent (`rapport/construire_pdf.py`, `slides/construire_pptx.js`).
+
+**Exemples de requêtes** (corrigées des fautes de frappe) :
+
+- « Fais les revues des pull requests ouvertes et les retours. »
+- « Refais le design du rapport, avec une page de garde et le logo de l'université. »
+- « Fais un rapport qui couvre chaque partie du projet. »
+- « Refais les diapositives en PowerPoint animé, avec une page de garde qui se démarque. »
+- « Mets à jour le rapport selon les commentaires de Yaya. »
+
+**Ce qui reste au groupe.** Les choix de méthode (protocole, seuil, modèle retenu) sont ceux du groupe. Chaque chiffre du rapport a été vérifié dans les sorties du carnet, et chaque partie a été relue par un autre membre.
 
 # Annexe C. Sources
 
