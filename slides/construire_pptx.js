@@ -48,7 +48,7 @@ const THEME = {
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13,333 x 7,5 pouces
 pres.title = "Anticiper les crises bancaires en Afrique";
-pres.author = "Yaya Drame, Maniang, Awa Yombe Mané";
+pres.author = "Yaya Drame, Maniang Dieng, Awa Yombe Mané";
 pres.company = "Université Assane Seck de Ziguinchor";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
@@ -137,7 +137,7 @@ pres.defineSlideMaster({
   objects: [
     ...pied(false),
     { text: { text: "", options: { x: W - MX - 0.8, y: 6.9, w: 0.8, h: 0.38, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.19, fill: { color: HEX.foret } } } },
-    { placeholder: { options: { name: "titre", type: "title", x: MX + 0.98, y: 0.42, w: 11.1, h: 0.78, fontFace: "Georgia", bold: true, fontSize: 32, color: HEX.foret, align: "left", valign: "middle", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "titre", type: "title", x: MX + 0.98, y: 0.42, w: 11.1, h: 0.78, fontFace: "Georgia", bold: true, fontSize: 28, color: HEX.foret, align: "left", valign: "middle", margin: 0 }, text: "" } },
   ],
   slideNumber: { x: W - MX - 0.8, y: 6.9, w: 0.8, h: 0.38, color: HEX.blanc, fontSize: 12, bold: true, align: "center", valign: "middle" },
 });
@@ -148,7 +148,7 @@ pres.defineSlideMaster({
   objects: [
     ...pied(true),
     { text: { text: "", options: { x: W - MX - 0.8, y: 6.9, w: 0.8, h: 0.38, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.19, fill: { color: HEX.anis } } } },
-    { placeholder: { options: { name: "titre", type: "title", x: MX + 0.98, y: 0.42, w: 11.1, h: 0.78, fontFace: "Georgia", bold: true, fontSize: 32, color: HEX.blanc, align: "left", valign: "middle", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "titre", type: "title", x: MX + 0.98, y: 0.42, w: 11.1, h: 0.78, fontFace: "Georgia", bold: true, fontSize: 28, color: HEX.blanc, align: "left", valign: "middle", margin: 0 }, text: "" } },
   ],
   slideNumber: { x: W - MX - 0.8, y: 6.9, w: 0.8, h: 0.38, color: HEX.foret, fontSize: 12, bold: true, align: "center", valign: "middle" },
 });
@@ -197,21 +197,28 @@ async function construire() {
   s.addText("Anticiper les crises bancaires en Afrique", {
     x: MX, y: 2.55, w: 9.2, h: 1.9, fontFace: "Georgia", bold: true, fontSize: 50, color: COUL.blanc, margin: 0, valign: "top", isTextBox: true, objectName: A("monte") });
   s.addText("Un signal d'alerte précoce sur 13 pays africains, de 1860 à 2014", {
-    x: MX, y: 4.45, w: 9, h: 0.5, fontSize: 20, italic: true, color: HEX.filet, margin: 0, isTextBox: true, objectName: A("monte") });
+    x: MX, y: 4.25, w: 9, h: 0.45, fontSize: 18, italic: true, color: HEX.filet, margin: 0, isTextBox: true, objectName: A("monte") });
+  // message principal, aussi sur la dernière diapositive
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: MX, y: 4.8, w: 8.1, h: 0.86, rectRadius: 0.12, fill: { color: COUL.vert }, line: { color: COUL.vert }, objectName: A("monte") });
+  s.addText([
+    { text: "Le modèle détecte ", options: {} },
+    { text: "9 crises sur 10", options: { bold: true, color: COUL.anis } },
+    { text: ", mais ne fait pas mieux que la règle « comme l'an dernier ».", options: {} },
+  ], { x: MX + 0.22, y: 4.8, w: 7.7, h: 0.86, fontSize: 16, color: COUL.blanc, valign: "middle", margin: 0, isTextBox: true, objectName: A("monte") });
   // équipe
-  const equipe = [["Yaya Drame", "Modélisation"], ["Maniang", "Données, rapport, diapositives"], ["Awa Yombe Mané", "Évaluation"]];
+  const equipe = [["Yaya Drame", "Modélisation"], ["Maniang Dieng", "Données, rapport, diapositives"], ["Awa Yombe Mané", "Évaluation"]];
   equipe.forEach(([nom, role], i) => {
     s.addText([
       { text: nom, options: { bold: true, fontSize: 16, color: COUL.blanc, breakLine: true } },
       { text: role, options: { fontSize: 12, color: COUL.anis } },
-    ], { x: MX + i * 2.95, y: 5.2, w: 2.8, h: 0.7, margin: 0, valign: "top", isTextBox: true, objectName: A("monte") });
+    ], { x: MX + i * 2.95, y: 5.85, w: 2.8, h: 0.62, margin: 0, valign: "top", isTextBox: true, objectName: A("monte") });
   });
   s.addText([
     { text: "Voir l'application en ligne", options: { bold: true, hyperlink: { url: APP, tooltip: APP } } },
-  ], { x: MX, y: 6.25, w: 3.4, h: 0.5, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.25, fill: { color: COUL.anis },
+  ], { x: MX, y: 6.6, w: 3.4, h: 0.44, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.24, fill: { color: COUL.anis },
        color: COUL.foret, fontSize: 15, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: A("zoom") });
   s.addText("Année universitaire 2025-2026", {
-    x: MX + 3.7, y: 6.25, w: 3.5, h: 0.5, fontSize: 13, color: HEX.filet, valign: "middle", margin: 0, isTextBox: true, objectName: A("fondu") });
+    x: MX + 3.7, y: 6.6, w: 3.5, h: 0.44, fontSize: 13, color: HEX.filet, valign: "middle", margin: 0, isTextBox: true, objectName: A("fondu") });
   // silhouette des données : pays en crise chaque année
   s.addChart(pres.charts.BAR, [{ name: "pays en crise", labels: D.annees.map(String), values: D.pays_en_crise }], {
     x: 8.9, y: 4.3, w: 4.1, h: 2.1, barDir: "col", barGapWidthPct: 30, chartColors: [HEX.anis],
@@ -224,7 +231,7 @@ async function construire() {
 
   // ------------------------------------------------ 2. question et enjeu
   s = nouvelle("CONTENU", "Introduction");
-  entete(s, "01", "Question et enjeu");
+  entete(s, "01", "Une crise manquée coûte plus qu'une fausse alerte");
   carte(s, MX, 1.6, 6.3, 2.35, { fond: COUL.foret, bord: HEX.foret });
   s.addText([
     { text: "LA QUESTION", options: { bold: true, fontSize: 13, color: COUL.anis, charSpacing: 2, breakLine: true } },
@@ -255,7 +262,7 @@ async function construire() {
   // ------------------------------------------------ 3. les données
   pres.addSection({ title: "Données" });
   s = nouvelle("CONTENU", "Données");
-  entete(s, "02", "Les données");
+  entete(s, "02", "94 crises en 155 ans, surtout autour de 1990");
   carte(s, MX, 1.6, 8.3, 4.95, { effet: "fondu" });
   s.addChart(pres.charts.BAR, [{ name: "pays en crise bancaire", labels: D.annees.map(String), values: D.pays_en_crise }], {
     x: MX + 0.2, y: 1.7, w: 7.9, h: 4.75, barDir: "col", barGapWidthPct: 25, chartColors: [HEX.crise],
@@ -281,7 +288,7 @@ async function construire() {
 
   // ------------------------------------------------ 4. trois pièges
   s = nouvelle("CONTENU", "Données");
-  entete(s, "03", "Trois pièges dans les données");
+  entete(s, "03", "Trois pièges à éviter avant de modéliser");
   const pieges = [
     ["FaFaucetDrip", COUL.crise, "Fuite", "96 %", "des crises systémiques sont bancaires (corrélation 0,86).",
       "systemic_crisis est mesurée pendant la crise : variable exclue."],
@@ -303,7 +310,7 @@ async function construire() {
 
   // ------------------------------------------------ 5. préparation sans fuite
   s = nouvelle("CONTENU", "Données");
-  entete(s, "04", "Préparation sans fuite");
+  entete(s, "04", "Une préparation sans fuite, dans un Pipeline");
   const etapes = [
     ["FaDatabase", "Données nettoyées", "zéros → manquants, valeurs 2 → 1"],
     ["FaClockRotateLeft", "Variables décalées", "1 et 2 ans, variations, crises des 3 dernières années"],
@@ -337,14 +344,14 @@ async function construire() {
   // ------------------------------------------------ 6. protocole
   pres.addSection({ title: "Modèles" });
   s = nouvelle("CONTENU", "Modèles");
-  entete(s, "05", "Protocole : découper dans le temps");
+  entete(s, "05", "On découpe dans le temps, jamais au hasard");
   // échelle : 1860-1975 compressé à gauche, 1975-2015 détaillé
   const x0 = 2.75, xa = 5.0, xb = 12.6;
   const X = (an) => an <= 1975 ? x0 + (an - 1860) / 115 * (xa - x0) : xa + (an - 1975) / 40 * (xb - xa);
   const lignes = [
-    ["Pli 1", 1980, 1985, "8 crises", COUL.jade],
-    ["Pli 2", 1985, 1990, "9 crises", COUL.jade],
-    ["Pli 3", 1990, 1995, "28 crises", COUL.jade],
+    ["Pli 1", 1980, 1985, "8 crises (les deux horizons)", COUL.jade],
+    ["Pli 2", 1985, 1990, "9 crises (les deux horizons)", COUL.jade],
+    ["Pli 3", 1990, 1995, "28 crises (27 pour l'année suivante)", COUL.jade],
     ["Test", 1995, 2015, "40 crises · utilisé une seule fois", COUL.crise],
   ];
   lignes.forEach(([nom, debut, fin, texte, couleur], i) => {
@@ -355,7 +362,7 @@ async function construire() {
     s.addText(i === 3 ? texte : `${debut}-${String(fin - 1).slice(2)}`, {
       x: X(debut), y, w: X(fin) - X(debut), h: 0.55, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08,
       fill: { color: couleur }, color: COUL.blanc, bold: true, fontSize: 13, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: A("balaie") });
-    if (i < 3) s.addText(texte, { x: X(fin) + 0.12, y, w: 1.6, h: 0.55, fontSize: 13, color: COUL.ardoise, valign: "middle", margin: 0, isTextBox: true, objectName: A("fondu") });
+    if (i < 3) s.addText(texte, { x: X(fin) + 0.12, y, w: 3.6, h: 0.55, fontSize: 13, color: COUL.ardoise, valign: "middle", margin: 0, isTextBox: true, objectName: A("fondu") });
   });
   // axe
   s.addShape(pres.shapes.LINE, { x: x0, y: 5.12, w: xb - x0, h: 0, line: { color: HEX.sourdine, width: 1 }, objectName: A("balaie") });
@@ -372,11 +379,11 @@ async function construire() {
     s.addText([{ text: a + " ", options: { bold: true, color: COUL.foret } }, { text: b, options: { color: COUL.ardoise } }],
       { x: MX + 0.3 + i * 6.15, y: 5.65, w: 5.4, h: 0.95, fontSize: 15, valign: "middle", margin: 0, isTextBox: true, objectName: A("monte") });
   });
-  notes(s, "Yaya, 1:00. On apprend sur tout ce qui précède 1980, 1985 ou 1990 et on valide sur les cinq années suivantes. Pour l'année suivante, les plis ont 8, 9 et 27 crises. Un KFold aléatoire ferait prédire 1985 avec des données de 1990.");
+  notes(s, "Yaya, 1:00. On apprend sur tout ce qui précède 1980, 1985 ou 1990 et on valide sur les cinq années suivantes. Les plis ont 8, 9 et 28 crises pour l'année même, 8, 9 et 27 pour l'année suivante. Le test 1995-2014 n'est utilisé qu'une fois. Un KFold aléatoire ferait prédire 1985 avec des données de 1990.");
 
   // ------------------------------------------------ 7. références et cinq modèles
   s = nouvelle("CONTENU", "Modèles");
-  entete(s, "06", "Références et cinq modèles");
+  entete(s, "06", "La logistique a la meilleure AUC en validation");
   const modeles = ["Dummy", "Règle « comme l'an dernier »", "Régression logistique", "SVM à noyau RBF", "Arbre de profondeur 3", "Forêt aléatoire", "Boosting"];
   carte(s, MX, 1.6, 8.1, 4.95, { effet: "fondu" });
   s.addChart(pres.charts.BAR, [
@@ -392,31 +399,36 @@ async function construire() {
     showLegend: true, legendPos: "b", legendFontSize: 13, legendColor: HEX.ardoise,
     objectName: A("balaie"), ...POLICE_GRAPHIQUE,
   });
-  carte(s, 9.0, 1.6, 3.75, 2.3, { fond: COUL.foret, bord: HEX.foret, effet: "zoom" });
+  carte(s, 9.0, 1.6, 3.75, 1.85, { fond: COUL.foret, bord: HEX.foret, effet: "zoom" });
   s.addText([
-    { text: "0,83", options: { fontFace: "Georgia", bold: true, fontSize: 44, color: COUL.anis, breakLine: true } },
-    { text: "la meilleure AUC : la régression logistique, devant forêt et boosting.", options: { fontSize: 14, color: COUL.blanc } },
-  ], { x: 9.3, y: 1.7, w: 3.2, h: 2.1, margin: 0, valign: "middle", isTextBox: true, objectName: A("zoom") });
-  carte(s, 9.0, 4.15, 3.75, 2.4, { fond: COUL.brume, effet: "monte" });
+    { text: "0,83", options: { fontFace: "Georgia", bold: true, fontSize: 40, color: COUL.anis, breakLine: true } },
+    { text: "la meilleure AUC, devant la forêt et le boosting.", options: { fontSize: 14, color: COUL.blanc } },
+  ], { x: 9.3, y: 1.65, w: 3.2, h: 1.75, margin: 0, valign: "middle", isTextBox: true, objectName: A("zoom") });
+  carte(s, 9.0, 3.6, 3.75, 1.4, { fond: COUL.brume, effet: "monte" });
   s.addText([
-    { text: "Mais la règle tient", options: { bold: true, fontSize: 16, color: COUL.crise, breakLine: true } },
-    { text: "F1 de 0,74 pour la règle. Au seuil de 0,5, aucun modèle ne l'atteint. Trois familles : linéaire, SVM, arbres et ensembles.", options: { fontSize: 14, color: COUL.ardoise } },
-  ], { x: 9.3, y: 4.25, w: 3.2, h: 2.2, margin: 0, valign: "middle", isTextBox: true, objectName: A("monte") });
-  notes(s, "Yaya, 1:30. Trois familles : linéaire, SVM, arbres et ensembles. Les Dummy ne détectent rien. Aucun modèle n'atteint le F1 de la règle au seuil de 0,5.");
+    { text: "Mais la règle tient", options: { bold: true, fontSize: 15, color: COUL.crise, breakLine: true } },
+    { text: "Au seuil de 0,5, aucun modèle n'atteint son F1 de 0,74.", options: { fontSize: 14, color: COUL.ardoise } },
+  ], { x: 9.3, y: 3.65, w: 3.2, h: 1.3, margin: 0, valign: "middle", isTextBox: true, objectName: A("monte") });
+  carte(s, 9.0, 5.15, 3.75, 1.4, { fond: COUL.brume, effet: "monte" });
+  s.addText([
+    { text: "Un pays jamais vu", options: { bold: true, fontSize: 15, color: COUL.foret, breakLine: true } },
+    { text: "AUC 0,90 puis 0,93 sur les dix pays avec crises, mais F1 sous la règle.", options: { fontSize: 14, color: COUL.ardoise } },
+  ], { x: 9.3, y: 5.2, w: 3.2, h: 1.3, margin: 0, valign: "middle", isTextBox: true, objectName: A("monte") });
+  notes(s, "Yaya, 1:30. Trois familles : linéaire, SVM, arbres et ensembles, comparées aux Dummy et à la règle. Les Dummy ne détectent rien. La logistique a la meilleure AUC, mais au seuil de 0,5 aucun modèle n'atteint le F1 de la règle (0,74). Sur un pays jamais vu, l'AUC reste haute (0,90 puis 0,93 sur les dix pays avec crises), mais le F1 reste sous celui de la règle.");
 
   // ------------------------------------------------ 8. réglage et seuil
   s = nouvelle("CONTENU", "Modèles");
-  entete(s, "07", "Réglage et seuil");
-  s.addText("APRÈS GridSearchCV SUR LES PLIS TEMPORELS · AUC MÊME / SUIVANTE", { x: MX, y: 1.6, w: 7, h: 0.4, fontSize: 13, bold: true, color: COUL.vert, charSpacing: 1, margin: 0, isTextBox: true, objectName: A("fondu") });
-  const regl = [["Logistique", "0,83 · 0,81", true], ["Forêt aléatoire", "0,82 · 0,81", false], ["Boosting", "0,81 · 0,78", false]];
+  entete(s, "07", "Un seuil bas pour détecter 4 crises sur 5");
+  s.addText("AUC APRÈS RÉGLAGE · MOYENNE ± ÉCART-TYPE · ANNÉE MÊME, PUIS SUIVANTE", { x: MX, y: 1.6, w: 6.6, h: 0.4, fontSize: 12, bold: true, color: COUL.vert, charSpacing: 1, margin: 0, isTextBox: true, objectName: A("fondu") });
+  const regl = [["Logistique", "0,83 ± 0,06   0,81 ± 0,09", true], ["Forêt aléatoire", "0,82 ± 0,06   0,81 ± 0,05", false], ["Boosting", "0,81 ± 0,05   0,78 ± 0,08", false]];
   regl.forEach(([nom, v, retenu], i) => {
     const y = 2.1 + i * 1.05;
     carte(s, MX, y, 6.4, 0.88, { fond: retenu ? COUL.menthe : COUL.blanc, bord: retenu ? HEX.jade : HEX.filet });
-    s.addText(nom, { x: MX + 0.3, y, w: 2.6, h: 0.88, fontSize: 17, bold: true, color: COUL.foret, valign: "middle", margin: 0, isTextBox: true, objectName: A("monte") });
-    s.addText(v, { x: MX + 2.9, y, w: 2.0, h: 0.88, fontFace: "Georgia", fontSize: 22, bold: true, color: COUL.ardoise, valign: "middle", margin: 0, isTextBox: true, objectName: A("monte") });
-    if (retenu) s.addText("retenue", { x: MX + 5.0, y: y + 0.22, w: 1.15, h: 0.44, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.22, fill: { color: COUL.jade }, color: COUL.blanc, bold: true, fontSize: 12, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: A("zoom") });
+    s.addText(nom, { x: MX + 0.3, y, w: 2.0, h: 0.88, fontSize: 16, bold: true, color: COUL.foret, valign: "middle", margin: 0, isTextBox: true, objectName: A("monte") });
+    s.addText(v, { x: MX + 2.25, y, w: 2.95, h: 0.88, fontFace: "Georgia", fontSize: 16, bold: true, color: COUL.ardoise, valign: "middle", margin: 0, isTextBox: true, objectName: A("monte") });
+    if (retenu) s.addText("retenue", { x: MX + 5.25, y: y + 0.22, w: 1.0, h: 0.44, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.22, fill: { color: COUL.jade }, color: COUL.blanc, bold: true, fontSize: 12, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: A("zoom") });
   });
-  s.addText("Écarts plus petits que l'écart-type entre plis : on garde la logistique, dont les poids se lisent.", {
+  s.addText("Les écarts sont plus petits que l'écart-type entre plis. On garde la logistique, parce que ses poids se lisent.", {
     x: MX, y: 5.3, w: 6.4, h: 1.0, fontSize: 15, italic: true, color: COUL.sourdine, margin: 0, valign: "top", isTextBox: true, objectName: A("fondu") });
   carte(s, 7.35, 1.6, 5.4, 4.95, { fond: COUL.foret, bord: HEX.foret, effet: "fondu" });
   s.addText("LE SEUIL D'ALERTE", { x: 7.7, y: 1.85, w: 4.8, h: 0.4, fontSize: 13, bold: true, color: COUL.anis, charSpacing: 2, margin: 0, isTextBox: true, objectName: A("fondu") });
@@ -428,21 +440,21 @@ async function construire() {
     ], { x: 7.7 + i * 2.45, y: 3.45, w: 2.3, h: 1.6, margin: 0, valign: "top", isTextBox: true, objectName: A("zoom") });
   });
   s.addText("Jamais choisi sur le test.", { x: 7.7, y: 5.55, w: 4.8, h: 0.5, fontSize: 16, bold: true, color: COUL.blanc, margin: 0, isTextBox: true, objectName: A("monte") });
-  notes(s, "Yaya, 1:15. Après réglage, les trois modèles sont proches. Le seuil est choisi sur les prédictions des trois plis de validation réunis, jamais sur le test. Sur ces mêmes prédictions, la règle a un F1 de 0,78 puis 0,79.");
+  notes(s, "Yaya, 1:15. Après réglage : logistique 0,83 ± 0,06 et 0,81 ± 0,09, forêt 0,82 ± 0,06 et 0,81 ± 0,05, boosting 0,81 ± 0,05 et 0,78 ± 0,08. Les écarts sont plus petits que l'écart-type : on garde la logistique, lisible. Le seuil est choisi sur les prédictions des trois plis de validation réunis, jamais sur le test. Sur ces mêmes prédictions, la règle a un F1 de 0,78 puis 0,79.");
 
   // ------------------------------------------------ 9. résultats sur le test
   pres.addSection({ title: "Résultats" });
   s = nouvelle("CONTENU", "Résultats");
-  entete(s, "08", "Résultats sur le test (1995-2014)");
+  entete(s, "08", "Test 1995-2014 : 9 crises sur 10, trop d'alertes");
   const cat = ["Logistique", "Règle", "Isolation Forest"];
   [["Crise l'année même", [35, 35, 26], [110, 10, 42]], ["Crise l'année suivante", [36, 35, 33], [136, 10, 91]]].forEach(([titre, det, fa_], i) => {
     const x = MX + i * 3.95;
-    carte(s, x, 1.6, 3.75, 4.95, { effet: "fondu" });
+    carte(s, x, 1.6, 3.75, 4.4, { effet: "fondu" });
     s.addChart(pres.charts.BAR, [
       { name: "crises détectées (sur 40)", labels: cat, values: det },
       { name: "fausses alertes (sur 218)", labels: cat, values: fa_ },
     ], {
-      x: x + 0.1, y: 1.7, w: 3.55, h: 4.75, barDir: "col", barGapWidthPct: 40, chartColors: [HEX.jade, HEX.crise],
+      x: x + 0.1, y: 1.7, w: 3.55, h: 4.2, barDir: "col", barGapWidthPct: 40, chartColors: [HEX.jade, HEX.crise],
       showTitle: true, title: titre, titleFontSize: 14, titleColor: HEX.foret,
       catAxisLabelColor: HEX.ardoise, catAxisLabelFontSize: 11, valAxisHidden: true, valAxisMaxVal: 150,
       valGridLine: { style: "none" }, catGridLine: { style: "none" },
@@ -451,11 +463,15 @@ async function construire() {
       objectName: A("balaie"), ...POLICE_GRAPHIQUE,
     });
   });
+  s.addText([
+    { text: "Isolation Forest : ", options: { bold: true, color: COUL.foret } },
+    { text: "repère les années inhabituelles à partir de neuf indicateurs, sans utiliser la cible.", options: { color: COUL.ardoise } },
+  ], { x: MX, y: 6.1, w: 7.7, h: 0.45, fontSize: 13, margin: 0, valign: "middle", isTextBox: true, objectName: A("fondu") });
   const res = [
-    ["0,875 · 0,90", "de rappel : objectif tenu", COUL.jade],
-    ["110 · 136", "fausses alertes sur 218 années calmes", COUL.crise],
+    ["0,875 et 0,90", "de rappel, année même et année suivante : objectif tenu", COUL.jade],
+    ["110 et 136", "fausses alertes sur 218 années calmes, année même et suivante", COUL.crise],
     ["10", "fausses alertes seulement pour la règle, qui détecte autant de crises (F1 0,82)", COUL.foret],
-    ["0 puis 1 sur 5", "débuts de crise détectés", COUL.crise],
+    ["0 et 1 sur 5", "débuts de crise détectés, année même et année suivante", COUL.crise],
   ];
   res.forEach(([g, l, couleur], i) => {
     const y = 1.6 + i * 1.26;
@@ -465,11 +481,11 @@ async function construire() {
       { text: l, options: { fontSize: 13, color: COUL.ardoise } },
     ], { x: 8.8, y: y + 0.04, w: 3.8, h: 1.04, margin: 0, valign: "middle", isTextBox: true, objectName: A("monte") });
   });
-  notes(s, "Awa, 1:15. Le modèle tient son objectif de rappel, mais déclenche 110 et 136 fausses alertes. 35 des 40 crises continuent une crise en cours : la règle les voit aussi. Sur le test, notre modèle ne fait pas mieux que la règle simple.");
+  notes(s, "Awa, 1:15. Rappel de 0,875 l'année même et 0,90 l'année suivante : l'objectif est tenu. Mais le modèle déclenche 110 et 136 fausses alertes. Il ne voit aucun début de crise l'année même, un sur cinq l'année suivante. L'Isolation Forest repère les années inhabituelles à partir de neuf indicateurs, sans utiliser la cible. 35 des 40 crises continuent une crise en cours : la règle les voit aussi. Sur le test, notre modèle ne fait pas mieux que la règle simple.");
 
   // ------------------------------------------------ 10. ce que le modèle a appris
   s = nouvelle("CONTENU", "Résultats");
-  entete(s, "09", "Ce que le modèle a appris");
+  entete(s, "09", "Le modèle a surtout appris que les crises durent");
   const FR = { Zambia: "Zambie", Egypt: "Égypte", Mauritius: "Maurice", Nigeria: "Nigeria", Zimbabwe: "Zimbabwe", Kenya: "Kenya" };
   const P = D.poids_annee_meme.map((p) => ({ ...p, nom: p.nom.replace(/^pays : (.+)$/, (_, n) => "pays : " + (FR[n] ?? n)) }));
   carte(s, MX, 1.6, 7.6, 4.95, { effet: "fondu" });
@@ -503,7 +519,7 @@ async function construire() {
 
   // ------------------------------------------------ 11. limites et éthique
   s = nouvelle("CONTENU", "Résultats");
-  entete(s, "10", "Limites et éthique");
+  entete(s, "10", "Peu de débuts de crise, des erreurs qui coûtent");
   carte(s, MX, 1.6, 5.9, 4.95, { fond: COUL.brume });
   s.addText("LIMITES", { x: MX + 0.35, y: 1.85, w: 5, h: 0.4, fontSize: 13, bold: true, color: COUL.vert, charSpacing: 2, margin: 0, isTextBox: true, objectName: A("fondu") });
   const limites = [
@@ -536,7 +552,7 @@ async function construire() {
   pres.addSection({ title: "Conclusion" });
   s = nouvelle("SOMBRE", "Conclusion");
   s.addText("11", { x: MX, y: 0.42, w: 0.78, h: 0.78, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.16, fill: { color: COUL.anis }, color: COUL.foret, fontFace: "Georgia", bold: true, fontSize: 24, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "pastille" });
-  s.addText("Conclusion", { placeholder: "titre" });
+  s.addText("Un signal parmi d'autres, pas un décideur", { placeholder: "titre" });
   s.addShape(pres.shapes.OVAL, { x: 10.2, y: 4.3, w: 5.5, h: 5.5, fill: { color: COUL.vert, transparency: 50 }, line: { color: COUL.vert, transparency: 100 }, objectName: A("zoom") });
   s.addText([
     { text: "Notre modèle détecte ", options: {} },
@@ -569,7 +585,7 @@ async function construire() {
   s.addText("Secours : chiffres du test (1995-2014)", { placeholder: "titre" });
   const tete = (t) => ({ text: t, options: { bold: true, color: HEX.blanc, fill: { color: HEX.foret }, align: t === "Test, 40 crises" ? "left" : "center" } });
   const groupe = (t) => [{ text: t, options: { bold: true, color: HEX.foret, fill: { color: HEX.menthe }, colspan: 7 } }];
-  const ligne = (vals, fort) => vals.map((v, j) => ({ text: v, options: { align: j === 0 ? "left" : "center", bold: !!fort && j > 0 && (j === 5 || j === 6) ? false : false, color: HEX.ardoise, fill: { color: HEX.blanc } } }));
+  const ligne = (vals) => vals.map((v, j) => ({ text: v, options: { align: j === 0 ? "left" : "center", color: HEX.ardoise, fill: { color: HEX.blanc } } }));
   const lignesT = [
     ["Test, 40 crises", "Détectées", "Fausses alertes", "Rappel", "Précision", "F1", "AUC"].map(tete),
     groupe("Année même"),

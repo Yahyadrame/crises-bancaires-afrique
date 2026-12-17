@@ -1,14 +1,14 @@
 # Anticiper les crises bancaires en Afrique
 
-Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2026
+Sujet 7 · Yaya Drame, Maniang Dieng, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2026
 
-**Notre modèle détecte 9 crises sur 10, mais ne fait pas mieux que la règle « comme l'an dernier » : il ne voit pas venir les débuts de crise.**
+**Le modèle détecte 9 crises sur 10, mais ne fait pas mieux que la règle « comme l'an dernier ».**
 
 > Maniang, 0:30. Annoncer le message tout de suite, puis le plan : données, modèles, résultats.
 
 ---
 
-# Question et enjeu
+# Une crise manquée coûte plus qu'une fausse alerte
 
 - Une crise bancaire coûte cher : dépôts perdus, crédit coupé, État qui renfloue.
 - Une banque centrale comme la BCEAO veut une **alerte précoce**.
@@ -20,7 +20,7 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 
 ---
 
-# Les données
+# 94 crises en 155 ans, surtout autour de 1990
 
 ![](../rapport/figures/calendrier.png)
 
@@ -34,7 +34,7 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 
 ---
 
-# Trois pièges dans les données
+# Trois pièges à éviter avant de modéliser
 
 - **Fuite : `systemic_crisis`.** Avant 1995, 96 % des crises systémiques sont bancaires (corrélation 0,86). Mesurée pendant la crise : exclue.
 - **Persistance.** Après une crise, 77 % de chances de crise l'année suivante ; après une année calme, 2 %. La règle « comme l'an dernier » sera dure à battre.
@@ -44,7 +44,7 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 
 ---
 
-# Préparation sans fuite
+# Une préparation sans fuite, dans un Pipeline
 
 - Variables **décalées** de 1 et 2 ans, variations, crises des 3 dernières années.
 - Décalage par jointure sur l'année `year - k` : Nigeria 1991 manque.
@@ -56,13 +56,13 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 
 ---
 
-# Protocole : découper dans le temps
+# On découpe dans le temps, jamais au hasard
 
 | Période | Rôle |
 |---|---|
-| avant 1980 → 1980-84 | pli de validation 1 (8 crises) |
-| avant 1985 → 1985-89 | pli de validation 2 (9 crises) |
-| avant 1990 → 1990-94 | pli de validation 3 (28 crises) |
+| avant 1980 → 1980-84 | pli de validation 1 (8 crises, les deux horizons) |
+| avant 1985 → 1985-89 | pli de validation 2 (9 crises, les deux horizons) |
+| avant 1990 → 1990-94 | pli de validation 3 (28 crises, 27 pour l'année suivante) |
 | 1995-2014 | **test, utilisé une seule fois** (40 crises) |
 
 - Découpage selon l'année **prédite**. Jamais de KFold aléatoire.
@@ -72,7 +72,7 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 
 ---
 
-# Références et cinq modèles
+# La logistique a la meilleure AUC en validation
 
 | AUC en validation | Année même | Année suivante |
 |---|---|---|
@@ -84,14 +84,17 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 | Forêt aléatoire | 0,81 | 0,77 |
 | Boosting | 0,73 | 0,72 |
 
-> Yaya, 1:30. Trois familles : linéaire, SVM, arbres et ensembles. Aucun modèle n'atteint le F1 de la règle au seuil de 0,5.
+- Au seuil de 0,5, aucun modèle n'atteint le F1 de la règle (0,74).
+- Sur un pays jamais vu : AUC 0,90 puis 0,93 sur les dix pays avec crises, mais F1 sous celui de la règle.
+
+> Yaya, 1:30. Trois familles : linéaire, SVM, arbres et ensembles, comparées aux Dummy et à la règle.
 
 ---
 
-# Réglage et seuil
+# Un seuil bas pour détecter 4 crises sur 5
 
 - `GridSearchCV` sur les plis temporels, meilleure AUC.
-- Après réglage : logistique 0,83 et 0,81 ; forêt 0,82 et 0,81 ; boosting 0,81 et 0,78.
+- AUC après réglage, moyenne ± écart-type, année même puis suivante : logistique 0,83 ± 0,06 et 0,81 ± 0,09 ; forêt 0,82 ± 0,06 et 0,81 ± 0,05 ; boosting 0,81 ± 0,05 et 0,78 ± 0,08.
 - Écarts plus petits que l'écart-type entre plis : on garde la **logistique**, interprétable.
 - **Seuil choisi sur la validation** : meilleur F1 avec un rappel d'au moins 0,80.
 - Seuil 0,25 pour l'année même, 0,23 pour l'année suivante.
@@ -100,20 +103,21 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 
 ---
 
-# Résultats sur le test (1995-2014)
+# Test 1995-2014 : 9 crises sur 10, trop d'alertes
 
 ![](../rapport/figures/resultats_test.png)
 
-- Rappel **0,875 et 0,90** : objectif tenu.
-- Mais **110 et 136 fausses alertes** sur 218 années calmes.
+- Rappel **0,875 l'année même et 0,90 l'année suivante** : objectif tenu.
+- Mais **110 et 136 fausses alertes** sur 218 années calmes, année même et année suivante.
 - La règle détecte autant de crises avec 10 fausses alertes (F1 0,82).
-- Débuts de crise : **0 puis 1 sur 5**.
+- Débuts de crise : **0 sur 5 l'année même, 1 sur 5 l'année suivante**.
+- Isolation Forest : repère les années inhabituelles à partir de neuf indicateurs, sans utiliser la cible.
 
 > Awa, 1:15. 35 des 40 crises continuent une crise en cours : la règle les voit aussi.
 
 ---
 
-# Ce que le modèle a appris
+# Le modèle a surtout appris que les crises durent
 
 ![](../rapport/figures/poids_logistique.png)
 
@@ -125,7 +129,7 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 
 ---
 
-# Limites et éthique
+# Peu de débuts de crise, des erreurs qui coûtent
 
 - 94 crises en tout, **5 débuts de crise** dans le test.
 - Données anciennes, change imputé (Côte d'Ivoire après 1999), un seul pays de l'UEMOA.
@@ -137,7 +141,7 @@ Sujet 7 · Yaya Drame, Maniang, Awa Yombe Mané · M2 Informatique, UASZ, 2025-2
 
 ---
 
-# Conclusion
+# Un signal parmi d'autres, pas un décideur
 
 **Notre modèle détecte 9 crises sur 10, mais ne fait pas mieux que la règle « comme l'an dernier » : il ne voit pas venir les débuts de crise.**
 
