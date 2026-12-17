@@ -7,7 +7,7 @@ Projet de fin de module Apprentissage automatique, Master 2 Informatique, Univer
 | Membre | Rôle |
 |---|---|
 | Yaya Drame (@Yahyadrame) | Modélisation |
-| Maniang (@maniangdieng) | Données, rapport et diapositives |
+| Maniang Dieng (@maniangdieng) | Données, rapport et diapositives |
 | Awa Yombe Mane (@ashura-mane) | Évaluation |
 
 ## Objectif et résultats
