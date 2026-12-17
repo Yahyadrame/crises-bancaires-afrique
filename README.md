@@ -7,7 +7,7 @@ Projet de fin de module Apprentissage automatique, Master 2 Informatique, Univer
 | Membre | Rôle |
 |---|---|
 | Yaya Drame (@Yahyadrame) | Modélisation |
-| Maniang (@maniangdieng) | Données, rapport et diapositives |
+| Maniang Dieng (@maniangdieng) | Données, rapport et diapositives |
 | Awa Yombe Mane (@ashura-mane) | Évaluation |
 
 ## Objectif et résultats
@@ -22,7 +22,7 @@ Prédire, à partir des indicateurs d'un pays, s'il y a une crise bancaire l'ann
 ## Livrables
 
 - [Carnet](livrables/sujet7_carnet.ipynb) et [Pipeline sauvegardé](livrables/pipeline_logistique.joblib)
-- Rapport et diapositives : à venir
+- [Rapport](livrables/sujet7_rapport.pdf) et diapositives animées : [PowerPoint](livrables/sujet7_diapositives.pptx), [PDF](livrables/sujet7_diapositives.pdf) (sources dans `rapport/` et `slides/`)
 - [Application Streamlit](https://crises-bancaires-afrique.streamlit.app/) (bonus : probabilité de crise par pays et année)
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Yahyadrame/crises-bancaires-afrique/blob/main/livrables/sujet7_carnet.ipynb)
