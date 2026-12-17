@@ -323,7 +323,7 @@ Les tâches viennent des issues et des pull requests du dépôt. Chaque membre a
 |---|---|---|---|---|
 | Yaya Drame | Modélisation | dépôt et carnet socle (#1) ; modèles de référence (#10) ; cinq modèles (#11) ; réglage (#12) ; pays non vu (#18) ; carnet final et Pipeline sauvegardé (#20) ; README (#25) ; application Streamlit (#27) | 33 | Yaya Drame |
 | Maniang Dieng | Données, rapport et diapositives | téléchargement et dictionnaire (#3) ; exploration (#4) ; lien `systemic_crisis` (#5) ; nettoyage et période (#6) ; variables décalées (#8) ; Pipeline de préparation (#9) ; plan, rapport et diapositives (#19, #21, #23) | 34 | Maniang Dieng |
-| Awa Yombe Mané | Évaluation | fiche de cadrage (#2) ; contexte BCEAO et UEMOA (#7) ; protocole d'évaluation (#13) ; Isolation Forest (#14) ; seuil (#15) ; évaluation finale (#16) ; interprétation, limites et éthique (#17) | 33 |  |
+| Awa Yombe Mané | Évaluation | fiche de cadrage (#2) ; contexte BCEAO et UEMOA (#7) ; protocole d'évaluation (#13) ; Isolation Forest (#14) ; seuil (#15) ; évaluation finale (#16) ; interprétation, limites et éthique (#17) | 33 | Awa Yombe Mané |
 
 # Annexe B. Déclaration d'usage de l'IA générative
 
