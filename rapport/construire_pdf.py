@@ -448,7 +448,7 @@ def chiffres_cles(texte, largeur):
     rangee = []
     for i, k in enumerate(cartes):
         rangee += [k, ""] if i < len(cartes) - 1 else [k]
-    t = Table([rangee], colWidths=sum(([w, ecart] for _ in cartes), [])[:-1])
+    t = Table([rangee], colWidths=([w, ecart] * len(cartes))[:-1])
     t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
                            ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0),
                            ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
